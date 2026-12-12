@@ -1,18 +1,28 @@
 """HTTP surface for the AI runtime: settings and allowance, model catalog, questions, enrichment."""
 import logging
 from collections.abc import Iterator
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Path, Query
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
-from . import ai_enrich, ai_gateway, ai_ledger, ai_service, db
+from . import ai_enrich, ai_gateway, ai_ledger, ai_service, db, study
 from .ai_service import Executor
 from .config import Settings
 from .services import Deps
 
 log = logging.getLogger("jma.ai")
+
+
+class TaskIn(BaseModel):
+    operation_id: int = Field(ge=1, le=2**62)
+    action_index: int = Field(default=0, ge=0, le=20)
+
+
+class TaskPatch(BaseModel):
+    status: Literal["todo", "doing", "done"] | None = None
+    note: str | None = Field(default=None, max_length=2000)
 
 
 class SettingsIn(BaseModel):
@@ -152,5 +162,18 @@ def make_ai_router(settings: Settings, deps: Deps, executor: Executor, provider:
     @r.post("/enrichment/{op_id}/cancel")
     def cancel_enrichment(op_id: int, c: Conn) -> dict[str, Any]:
         return ai_service.cancel(c, op_id, deps.now())
+
+    @r.post("/study-tasks")
+    def save_task(body: TaskIn, c: Conn) -> JSONResponse:
+        task, created = study.save(c, body.operation_id, body.action_index, deps.now())
+        return JSONResponse(task, status_code=201 if created else 200)
+
+    @r.get("/study-tasks")
+    def list_tasks(c: Conn) -> dict[str, Any]:
+        return {"items": study.listing(c)}
+
+    @r.patch("/study-tasks/{task_id}")
+    def patch_task(task_id: Annotated[int, Path(ge=1, le=2**62)], body: TaskPatch, c: Conn) -> dict[str, Any]:
+        return study.update(c, task_id, body.status, body.note, deps.now())
 
     return r

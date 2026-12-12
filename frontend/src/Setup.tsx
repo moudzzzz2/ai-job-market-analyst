@@ -32,13 +32,14 @@ function Boards({ onChanged }: { onChanged: () => void }) {
 
   const load = useCallback(() => api<{ items: Board[] }>("/boards").then((r) => setBoards(r.items)).catch((e) => setMsg(errText(e))), []);
   useEffect(() => { load(); return () => { if (timer.current) window.clearTimeout(timer.current); }; }, [load]);
+  useEffect(() => { const saved = sessionStorage.getItem("jma-run"); if (saved) poll(Number(saved)); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const poll = useCallback((id: number) => {
     api<Run>(`/runs/${id}`).then((r) => {
       setRun(r);
-      if (r.status === "queued" || r.status === "running") timer.current = window.setTimeout(() => poll(id), 1000);
-      else { load(); onChanged(); }
-    }).catch((e) => { setMsg(`${errText(e)} Run status unknown; refresh again to retry.`); setRun(null); });
+      if (r.status === "queued" || r.status === "running") { sessionStorage.setItem("jma-run", String(id)); timer.current = window.setTimeout(() => poll(id), 1000); }
+      else { sessionStorage.removeItem("jma-run"); load(); onChanged(); }
+    }).catch((e) => { setMsg(`${errText(e)} Retrying…`); timer.current = window.setTimeout(() => poll(id), 2000); });
   }, [load, onChanged]);
 
   const refresh = async (ids?: number[]) => {

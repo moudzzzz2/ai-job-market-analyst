@@ -219,3 +219,42 @@ def test_ordinary_refresh_and_dashboard_paths_never_import_the_ai_runtime():
     for name in ("services.py", "worker.py", "analytics.py", "labels.py", "extract.py", "db.py"):
         text = (src / name).read_text()
         assert "ai_gateway" not in text and "ai_service" not in text and "ai_graph" not in text, name
+
+
+def test_study_task_is_saved_with_its_evidence_and_survives_job_changes(env):
+    c, s, prov = env
+    conn = db.connect(s.db_path)
+    big_market(conn)
+    turn_on(c)
+    prov.script = {"AnalystOut": [analyst_reply], "ResearchOut": [research_reply], "PlannerOut": [planner_reply],
+                   "ReviewOut": [review_reply()]}
+    op = wait(c, ask(c, "api-key-task1").json()["status_url"])
+    assert op["result"]["study_actions"]
+    r = c.post("/api/v1/study-tasks", json={"operation_id": op["operation_id"]})
+    assert r.status_code == 201
+    t = r.json()
+    assert t["quotes"] and t["facts"] and t["status"] == "todo" and t["label"].startswith("Suggested practice")
+    again = c.post("/api/v1/study-tasks", json={"operation_id": op["operation_id"]})
+    assert again.status_code == 200 and again.json()["id"] == t["id"]  # saving twice is one task
+    conn.execute("UPDATE jobs SET active=0")  # every posting closes
+    got = c.get("/api/v1/study-tasks").json()["items"][0]
+    assert got["quotes"] == t["quotes"] and got["facts"] == t["facts"]
+    done = c.patch(f"/api/v1/study-tasks/{t['id']}", json={"status": "done", "note": "built it"}).json()
+    assert done["status"] == "done" and done["note"] == "built it"
+    assert c.patch(f"/api/v1/study-tasks/{t['id']}", json={"status": "later"}).status_code == 422
+    assert c.patch("/api/v1/study-tasks/999", json={"status": "done"}).status_code == 404
+    assert c.post("/api/v1/study-tasks", json={"operation_id": 999}).status_code == 404
+    bare = TestClient(c.app, base_url=BASE, headers={"origin": BASE})
+    assert bare.patch(f"/api/v1/study-tasks/{t['id']}", json={"status": "todo"}).status_code == 403
+
+
+def test_every_screen_deep_link_serves_the_app(tmp_path):
+    web = tmp_path / "web"
+    (web / "assets").mkdir(parents=True)
+    (web / "index.html").write_text("<!doctype html><title>jma</title>")
+    s = Settings(data_dir=tmp_path / "d", worker_enabled=False, frontend_dir=web)
+    with TestClient(create_app(s), base_url=BASE) as c:
+        for path in ["/", "/market?countries=AE", "/jobs/7", "/ask/3", "/study", "/settings"]:
+            r = c.get(path)
+            assert r.status_code == 200 and "<title>jma</title>" in r.text, path
+        assert c.get("/api/v1/nope").status_code == 404  # API misses stay API errors, not the app page

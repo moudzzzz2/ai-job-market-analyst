@@ -52,3 +52,6 @@ Off by default. Collecting, searching and counting never call a model. To enable
 3. `POST /api/v1/questions` with `question`, `filters`, an `idempotency_key`; poll the returned `status_url`.
 
 Each question is capped at eight model calls and the day's allowance. If a connection drops after a request was sent, its estimate stays reserved and the question waits in `needs_decision` until you mark the charge (`POST /api/v1/ai/charges/{id}/resolve`). Enrichment (`POST /api/v1/enrichment`) is a separate, user-started batch with a review queue. See `docs/evidence/slice4.md`.
+
+## Screens (slice 5)
+Open the app in the browser: Setup and sources, Market overview, Job explorer, Ask the analyst, Study list, Settings. Filters live in the address bar, so any view can be bookmarked or reopened. Saved study tasks keep their evidence. See `docs/evidence/slice5.md`.

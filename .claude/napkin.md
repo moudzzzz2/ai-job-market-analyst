@@ -21,3 +21,8 @@
 - A sqlite3 connection from a pytest fixture must not be used from worker threads: build the thing that needs it once before spawning threads.
 - Write the paid-call hold to the ledger (committed) before sending; an unexpected exception after dispatch is an uncertain charge, not a lost one.
 - Real-data runs found a fallback quote that spanned a line break: bound quotes to one line and sentence.
+
+- Typecheck cannot catch API shape mismatches (a list typed as number rendered "1,2,3 boards"); read the backend return before typing the response.
+- A pinned snapshot_id breaks /compare (both sides need it) and /trends (rejects it); strip or mirror it per endpoint.
+- Browser-pane harness: run the app from a Python script with Deps(extra={"ai_provider": ScriptedProvider}) and frontend_dir set to drive the AI UI without a key.
+- Poll loops need a generation counter, not just a timer ref, or overlapping chains and in-flight responses overwrite newer state.
