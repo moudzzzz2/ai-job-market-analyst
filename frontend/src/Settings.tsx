@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { api, errMsg, usd, type AiSettings, type ModelInfo } from "./api";
+import { Backups, Health } from "./Ops";
 
 export default function Settings() {
   const [s, setS] = useState<AiSettings | null>(null);
@@ -54,8 +55,8 @@ export default function Settings() {
         <button className="primary" type="submit">Save</button>
       </form>
       <div role="status" aria-live="polite">{msg && <p className={`notice ${msg.ok ? "ok" : "bad"}`}>{msg.text}</p>}</div>
-      <h2>Backup</h2>
-      <p className="muted">Export and restore of your local data arrives with the operations stage (slice 6). Until then your data lives in the app data folder shown by <code>jma start</code>.</p>
+      <Backups />
+      <Health />
     </>
   );
 }

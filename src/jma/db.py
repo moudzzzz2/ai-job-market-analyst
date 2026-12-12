@@ -30,7 +30,7 @@ def fts5_available(conn: sqlite3.Connection) -> bool:
     return conn.execute("SELECT 1 FROM pragma_module_list WHERE name='fts5'").fetchone() is not None
 
 
-def _migrations() -> list[tuple[int, str, str]]:
+def _real() -> list[tuple[int, str, str]]:
     out = []
     for f in resources.files("jma.migrations").iterdir():
         name = f.name
@@ -67,6 +67,11 @@ def migrate(conn: sqlite3.Connection, db_path: Path, backup_dir: Path) -> list[i
         return []
     if cur > 0:
         backup_dir.mkdir(parents=True, exist_ok=True)
+        need = db_path.stat().st_size * 2 if db_path.exists() else 0
+        free = shutil.disk_usage(backup_dir).free
+        if free < need:  # refuse before changing anything
+            raise OSError(f"Not enough free disk space for the pre-upgrade backup ({free // 1_000_000} MB free, "
+                          f"{need // 1_000_000} MB needed). Free some space and start again; nothing was changed.")
         stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ")
         dest = backup_dir / f"pre-upgrade-v{cur}-{db_path.stem}-{stamp}.sqlite3"
         bk = sqlite3.connect(dest)
@@ -108,5 +113,5 @@ def integrity_ok(conn: sqlite3.Connection) -> bool:
             and not conn.execute("PRAGMA foreign_key_check").fetchall())
 
 
-def copy_db(src: Path, dst: Path) -> None:  # used by restore tooling later
-    shutil.copy2(src, dst)
+def _migrations() -> list[tuple[int, str, str]]:
+    return _real()

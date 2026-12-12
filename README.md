@@ -26,6 +26,7 @@ The OpenRouter key is read only from the `OPENROUTER_API_KEY` environment variab
 
 ## Design choices
 - Loopback only; Host header allow-list; state-changing requests need same-origin `Origin` plus per-launch `X-JMA-Token` (from `GET /api/v1/session`).
+- Ops: `jma backup`, `jma restore <file> [--drill]` (app stopped), `jma check [--rebuild]`; Settings shows status, backups and a redacted diagnostics export.
 - Migrations: numbered SQL files, one transaction each, pre-upgrade backup when data exists, refuses a newer schema.
 - One error envelope: `{error:{code,message,request_id,retry}}`.
 - `/api/v1/ready` reports database, migrations, FTS5 and worker; OpenRouter is a separate capability so the app starts offline.

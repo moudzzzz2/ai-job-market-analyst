@@ -26,3 +26,6 @@
 - A pinned snapshot_id breaks /compare (both sides need it) and /trends (rejects it); strip or mirror it per endpoint.
 - Browser-pane harness: run the app from a Python script with Deps(extra={"ai_provider": ScriptedProvider}) and frontend_dir set to drive the AI UI without a key.
 - Poll loops need a generation counter, not just a timer ref, or overlapping chains and in-flight responses overwrite newer state.
+- Integrity/FTS checks write (the FTS integrity-check pseudo-insert), so never open a backup read-only/immutable to verify it; verify a temp copy.
+- Restore = stage in a sibling dir, migrate there, verify, then rename; never touch the active dir before staging passes. Tests that call cli.main("start") must not hold the real instance lock.
+- Shared test fixtures (env, CATALOG) live in conftest/ai_fixtures, not importable across test modules.

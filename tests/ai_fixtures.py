@@ -60,3 +60,9 @@ def enable_ai(conn, limit_micro: int = 5_000_000, prompt_umtok: int = 2_000_000,
 
 
 __all__ = ["MODEL", "NOW", "ProviderError", "ScriptedProvider", "enable_ai", "reply"]
+
+
+CATALOG = {"data": [
+    {"id": MODEL, "name": "Test model", "pricing": {"prompt": "0.000002", "completion": "0.000008"},
+     "supported_parameters": ["structured_outputs", "tools"], "context_length": 100000},
+    {"id": "free/auto", "name": "Auto", "pricing": {"prompt": "-1", "completion": "-1"}, "supported_parameters": []}]}

@@ -19,10 +19,11 @@ from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from . import __version__, ai_ledger, ai_service, analytics, db, labels, services
+from . import __version__, ai_ledger, ai_service, analytics, db, labels, ops, services
 from .ai_gateway import Gateway, GatewayError, OpenRouterProvider
 from .ai_routes import make_ai_router
 from .config import Settings
+from .ops_routes import make_ops_router
 from .routes import make_router
 from .worker import Worker
 
@@ -74,6 +75,9 @@ def create_app(settings: Settings | None = None, deps: services.Deps | None = No
     conn = db.connect(settings.db_path)
     db.migrate(conn, settings.db_path, settings.backup_dir)
     startup_integrity = db.integrity_ok(conn)  # O(db size): once at startup, not per /ready
+    if startup_integrity and not ops.fts_consistent(conn):  # a derived index that disagrees with the stored text is rebuilt from it
+        ops.rebuild_fts(conn)
+        conn.execute("INSERT INTO app_events(kind, detail) VALUES('index_rebuilt', 'sections_fts disagreed with sections at startup')")
     services.seed_starter_boards(conn, deps.now())
     services.backfill_canonical_urls(conn)
     labels.derive_stale(conn)
@@ -86,7 +90,7 @@ def create_app(settings: Settings | None = None, deps: services.Deps | None = No
 
     @asynccontextmanager
     async def lifespan(_: FastAPI):  # type: ignore[no-untyped-def]
-        if settings.worker_enabled:
+        if settings.worker_enabled and startup_integrity:  # no background writes onto a database that failed its checks
             worker.start()
         executor.recover()  # reconcile in-flight charges, resume queued questions from checkpoints
         try:
@@ -161,6 +165,10 @@ def create_app(settings: Settings | None = None, deps: services.Deps | None = No
         return JSONResponse(error_body(request, "validation", f"Invalid field(s): {fields}"),
                             status_code=422)
 
+    @app.exception_handler(ops.OpsError)
+    async def ops_err(request: Request, exc: ops.OpsError):  # type: ignore[no-untyped-def]
+        return JSONResponse(error_body(request, exc.code, exc.message), status_code=exc.status)
+
     @app.get(f"{API}/health")
     def health() -> dict[str, Any]:
         return {"status": "ok", "version": __version__, "pid": os.getpid()}
@@ -182,6 +190,7 @@ def create_app(settings: Settings | None = None, deps: services.Deps | None = No
 
     app.include_router(make_router(settings, deps), prefix=API)
     app.include_router(make_ai_router(settings, deps, executor, provider), prefix=API)
+    app.include_router(make_ops_router(settings, deps), prefix=API)
     _mount_frontend(app, settings.frontend_dir)
     return app
 

@@ -2,9 +2,7 @@
 import json
 import time
 
-import httpx
-import pytest
-from ai_fixtures import MODEL, NOW, ProviderError, ScriptedProvider, reply
+from ai_fixtures import CATALOG, MODEL, NOW, ProviderError, ScriptedProvider, reply  # noqa: F401
 from fastapi.testclient import TestClient
 from test_ai_graph import analyst_reply, big_market, planner_reply, research_reply, review_reply
 from test_slice2 import add, publish
@@ -13,28 +11,8 @@ from test_slice3 import raw
 from jma import analytics, db
 from jma.app import create_app
 from jma.config import Settings
-from jma.services import Deps
 
 BASE = "http://127.0.0.1:8765"
-CATALOG = {"data": [
-    {"id": MODEL, "name": "Test model", "pricing": {"prompt": "0.000002", "completion": "0.000008"},
-     "supported_parameters": ["structured_outputs", "tools"], "context_length": 100000},
-    {"id": "free/auto", "name": "Auto", "pricing": {"prompt": "-1", "completion": "-1"}, "supported_parameters": []}]}
-
-
-@pytest.fixture
-def env(tmp_path, monkeypatch):
-    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
-    prov = ScriptedProvider()
-    http = lambda: httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(200, json=CATALOG)))
-    s = Settings(data_dir=tmp_path / "d", worker_enabled=False)
-    deps = Deps(http=http, extra={"ai_provider": prov})
-    with TestClient(create_app(s, deps), base_url=BASE) as c:
-        tok = c.get("/api/v1/session").json()["token"]
-        c.headers.update({"origin": BASE, "x-jma-token": tok})
-        yield c, s, prov
-
-
 def turn_on(c, limit=5_000_000):
     assert c.post("/api/v1/ai/models/refresh").json()["models"] == 2
     rev = c.get("/api/v1/ai/settings").json()["revision"]

@@ -121,3 +121,15 @@ export interface StudyTask {
 }
 export interface Suggestion { id: number; field: string; job_id: number; title: string; employer: string; proposal: Record<string, unknown> & { quote?: string; family?: string; seniority?: string; reason?: string; proposals?: { skill: string; level: string; sentence: string; quote: string }[] } }
 export const usd = (micro: number) => `$${(micro / 1_000_000).toFixed(micro < 10_000 ? 4 : 2)}`;
+
+export interface BackupItem { file: string; created_at: string; size_bytes: number; schema_version: number; app_version: string; counts: Record<string, number>; sha256: string; path?: string }
+export interface Drill { ok: boolean; kind: string; at: string; error?: string; counts?: Record<string, number> }
+export interface Diagnostics {
+  app_version: string; schema_version: number; latest_schema: number; sqlite_version: string; fts5: boolean;
+  worker: { enabled: boolean; heartbeat_age_s: number | null }; queue: Record<string, number>;
+  boards: { employer: string; provider: string; last_status: string | null; last_success_at: string | null }[];
+  counts: Record<string, number>; database_bytes: number; retrieval_ms: number;
+  agent_latency: { node: string; calls: number; avg_ms: number; max_ms: number }[]; unresolved_charges: number;
+  integrity: { ok: boolean; integrity: boolean; foreign_keys: boolean; fts: boolean };
+  last_backup: BackupItem | null; last_restore_drill: Drill | null;
+}
