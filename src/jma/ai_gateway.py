@@ -26,6 +26,7 @@ from . import ai_ledger as ledger
 CATALOG_URL = "https://openrouter.ai/api/v1/models"
 CHAT_URL = "https://openrouter.ai/api/v1/chat/completions"
 MAX_INPUT_TOKENS = 20_000
+RAW_KEEP = 4_000  # chars of a failed reply kept for diagnosis
 MAX_OUTPUT_TOKENS = 3_000  # live: 23 of 41 calls hit the old 1,500 cap mid-JSON and failed validation
 CHARS_PER_TOKEN = 3  # conservative: real text is closer to 4, so estimates err high
 
@@ -273,7 +274,13 @@ class Gateway:
                 raise GatewayError("refusal", "The model declined this request", 422, call)
             try:
                 call.parsed = out.model_validate_json(r.content)
-            except (ValidationError, ValueError):
+            except (ValidationError, ValueError) as ve:
+                # keep what the model said and which fields failed (locations and types only, never the input values)
+                call.meta["raw"] = r.content[:RAW_KEEP]
+                call.meta["complete"] = len(r.content) <= RAW_KEEP
+                call.meta["fields"] = ([f"{'.'.join(map(str, x['loc']))}:{x['type']}" for x in ve.errors()[:8]]
+                                       if isinstance(ve, ValidationError) else ["not_json"])
+                call.meta["tokens_out"] = call.tokens_out
                 raise GatewayError("malformed", "The model's answer did not match the required schema", 502, call) from None
             return call
         finally:

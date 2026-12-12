@@ -44,7 +44,7 @@ def _view(r: sqlite3.Row, conn: sqlite3.Connection | None = None) -> dict[str, A
         "result": json.loads(r["result"]) if r["result"] else None}
     if conn is not None:
         out["completed_stages"] = [x[0] for x in conn.execute(
-            "SELECT node FROM ai_steps WHERE operation_id=? ORDER BY created_at", (r["id"],))]
+            "SELECT node FROM ai_steps WHERE operation_id=? AND node<>'_failed_reply' ORDER BY created_at", (r["id"],))]
         out["calls_used"] = ledger.calls_used(conn, r["id"])
         out["max_calls"] = r["max_calls"]
         out["uncertain_charges"] = [u for u in ledger.unresolved(conn) if u["operation_id"] == r["id"]]

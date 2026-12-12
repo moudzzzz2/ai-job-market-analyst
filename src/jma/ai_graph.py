@@ -181,6 +181,8 @@ class Run:
             except GatewayError as e:
                 if e.call is not None:
                     self.event(name, call=e.call)
+                if e.kind == "malformed" and e.call is not None and e.call.meta.get("raw") is not None:
+                    self.save(f"{key}:failed:{attempt}", "_failed_reply", {"agent": name, **e.call.meta})
                 if e.kind == "malformed" and attempt == 0:
                     continue  # one repair attempt; it consumes another call from the allowance
                 if e.kind in HALTING:

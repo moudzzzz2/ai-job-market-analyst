@@ -514,3 +514,14 @@ def test_planner_skill_naming_no_measured_skill_is_withheld(world):
     script(world, PlannerOut=[_phrased_planner("Public speaking")])
     r = ask(world)["result"]
     assert r["study_actions"] == [] and any("practice task was withheld" in u for u in r["unfinished"])
+
+
+def test_a_failed_reply_is_kept_for_diagnosis_but_is_not_a_completed_stage(world):
+    big_market(world.conn)
+    script(world, PlannerOut=[reply('{"skill": "RAG", "blocks": [tru'), reply("garbage")])
+    op = ask(world)
+    rows = world.conn.execute("SELECT step_key, output FROM ai_steps WHERE node='_failed_reply' ORDER BY step_key").fetchall()
+    assert len(rows) == 2 and rows[0]["step_key"].endswith(":failed:0")
+    first = json.loads(rows[0]["output"])
+    assert first["agent"] == "study_planner" and first["raw"] == '{"skill": "RAG", "blocks": [tru' and first["fields"]
+    assert "_failed_reply" not in op["completed_stages"]
