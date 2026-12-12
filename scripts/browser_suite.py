@@ -8,7 +8,9 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import signal
+import socket
 import sqlite3
 import subprocess
 import sys
@@ -22,7 +24,14 @@ from typing import Any
 
 from playwright.sync_api import Page, sync_playwright
 
-PORT = 8793
+
+def _free_port() -> int:
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        return int(s.getsockname()[1])
+
+
+PORT = _free_port()  # never probe a stale server on a fixed port
 BASE = f"http://127.0.0.1:{PORT}"
 ROUTES = [("/", "Setup and sources"), ("/market", "Market overview"), ("/jobs", "Job explorer"),
           ("/ask", "Ask the analyst"), ("/study", "Study list"), ("/settings", "Settings")]
@@ -55,11 +64,14 @@ class App:
         self.proc = subprocess.Popen([self.jma, "start", "--no-browser", "--port", str(PORT)],
                                      env=self.env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         for _ in range(150):
+            if self.proc.poll() is not None:
+                raise RuntimeError("app exited during start")
             try:
                 if http("GET", "/api/v1/ready")[0] == 200:
                     return
             except OSError:
-                time.sleep(0.2)
+                pass
+            time.sleep(0.2)
         raise RuntimeError("app did not become ready")
 
     def stop(self) -> None:
@@ -149,7 +161,7 @@ def main() -> int:
         subprocess.run(["uv", "venv", "--python", "3.13", str(tmp / "venv")], check=True, capture_output=True)
         subprocess.run(["uv", "pip", "install", "--python", str(tmp / "venv" / "bin" / "python"), str(wheel)],
                        check=True, capture_output=True)
-        env = {k: v for k, v in os.environ.items() if k != "OPENROUTER_API_KEY"}
+        env = {k: v for k, v in os.environ.items() if not re.search(r"KEY|TOKEN|SECRET|PASSWORD", k, re.IGNORECASE)}
         data = tmp / "data"
         env["JMA_DATA_DIR"] = str(data)
         app = App(str(tmp / "venv" / "bin" / "jma"), env)
@@ -235,7 +247,7 @@ def main() -> int:
                 page.wait_for_timeout(1500)
                 txt = page.inner_text("body").lower()
                 check("offline: an open page says it cannot reach the service",
-                      "cannot reach" in txt or page.get_by_role("alert").count() > 0, detail=txt[-160:])
+                      "cannot reach the local service" in txt, detail=txt[-160:])
                 app.start()
 
                 narrow = browser.new_context(viewport={"width": 390, "height": 844}).new_page()

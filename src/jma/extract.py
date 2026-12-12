@@ -33,10 +33,13 @@ _REQUIRED = re.compile(
 _SOFT = re.compile(r"\b(?:helpful|preferred|plus|bonus|nice[- ]to[- ]have|desirable|beneficial|welcome"
                    r"|advantage)\b", re.IGNORECASE)
 # "beyond basic prompt engineering" names the skill only to say the role needs more than it.
-_BEYOND = re.compile(r"\bbeyond\s+(?:(?:just|basic|simple|mere|the)\s+)*$", re.IGNORECASE)
+_BEYOND = re.compile(r"\bbeyond\s+(?:(?:just|basic|simple|mere|the)\s+)*(?:[\w+#./-]+\s*(?:,|\band\b|\bor\b)\s*)*$",
+                     re.IGNORECASE)
 # Company boilerplate ("About Databricks", "About Us", "Who we are") describes the employer, not the role.
-_COMPANY_HEAD = re.compile(r"^(?:about\s+(?!the\b|this\b|you\b|your\b|role\b|team\b|job\b)|who we are)",
-                           re.IGNORECASE)
+_COMPANY_HEAD = re.compile(
+    r"^(?:about\s+us|about\s+the\s+company|who\s+we\s+are"
+    r"|about\s+(?!the\b|this\b|you|your|role\b|team\b|job\b|what\b|our\b|how\b)(?-i:[A-Z])[\w.&-]*(?:\s+[\w.&-]+){0,2})\s*:?$",
+    re.IGNORECASE)
 _SENT_SPLIT = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"“(])")
 
 
@@ -68,10 +71,23 @@ def _regex() -> tuple[re.Pattern[str], dict[str, str]]:
     return pat, alias_to_skill
 
 
-def classify_level(sentence: str, section_kind: str) -> str:
+def _soft_negation(sentence: str, neg: re.Match[str], at: int | None) -> bool:
+    """True when a negation only softens the skill at `at` ("X is helpful, but not required")."""
+    soft = [m for m in _SOFT.finditer(sentence[:neg.start()])]
+    if not soft:
+        return False
+    sm = soft[-1]
+    if at is None or at < sm.start():
+        return True  # the skill precedes the soft word: it is the soft clause's subject
+    if at < neg.start():  # skill sits between the soft word and the negation: same clause only
+        return not re.search(r"[;,]", sentence[sm.end():at])
+    return ";" not in sentence[sm.end():neg.start()]
+
+
+def classify_level(sentence: str, section_kind: str, at: int | None = None) -> str:
     neg = _NEGATED.search(sentence)
     if neg:
-        return "preferred" if _SOFT.search(sentence[:neg.start()]) else "negated"
+        return "preferred" if _soft_negation(sentence, neg, at) else "negated"
     if _PREFERRED.search(sentence) or section_kind == "preferred":
         return "preferred"
     if _REQUIRED.search(sentence) or section_kind == "requirements":
@@ -107,7 +123,7 @@ def extract(full_text: str, sections: list[Section]) -> list[Evidence]:
                     if skill in seen or _BEYOND.search(sentence[:m.start()]):
                         continue
                     seen.add(skill)
-                    out.append(Evidence(skill, classify_level(sentence, sec.kind), sec.ordinal,
+                    out.append(Evidence(skill, classify_level(sentence, sec.kind, m.start()), sec.ordinal,
                                         s0 + m.start(), s0 + m.end(), s0, s1))
             pos += len(line) + 1
     for e in out:  # span validation before acceptance

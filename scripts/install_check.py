@@ -9,6 +9,7 @@ import json
 import os
 import re
 import signal
+import socket
 import subprocess
 import sys
 import tempfile
@@ -19,9 +20,16 @@ import zipfile
 from pathlib import Path
 from typing import Any
 
-PORT = 8791
+
+def _free_port() -> int:
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        return int(s.getsockname()[1])
+
+
+PORT = _free_port()  # never probe a stale server on a fixed port
 SECRET = re.compile(rb"sk-[A-Za-z0-9_-]{16,}|OPENROUTER_API_KEY\s*=\s*\S{8,}|Bearer\s+[A-Za-z0-9._-]{20,}")
-REQUIRED = ["jma/web/index.html", "jma/migrations/0001_foundation.sql", "jma/data/skills.v1.json",
+REQUIRED = ["jma/web/index.html", "jma/migrations/0001_foundation.sql", "jma/migrations/0008_study_tasks.sql", "jma/data/skills.v1.json",
             "jma/data/roles.v1.json", "jma/data/geo.v1.json", "jma/data/starter_boards.json"]
 
 
@@ -50,17 +58,20 @@ def run(cmd: list[str], env: dict[str, str]) -> subprocess.CompletedProcess[str]
 
 def launch_and_probe(jma: str, env: dict[str, str], cwd: Path) -> dict[str, Any]:
     proc = subprocess.Popen([jma, "start", "--no-browser", "--port", str(PORT)], env=env, cwd=cwd,
-                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
         ready: dict[str, Any] = {}
         for _ in range(150):
+            if proc.poll() is not None:
+                break  # the app died: report not ready instead of probing something else
             try:
                 code, body = get("/api/v1/ready")
                 if code == 200:
                     ready = json.loads(body)
                     break
             except OSError:
-                time.sleep(0.2)
+                pass
+            time.sleep(0.2)
         page_code, page = get("/")
         diag_code, diag = get("/api/v1/diagnostics")
         res = {"ready": bool(ready.get("ready")), "schema": ready.get("schema_version"),
@@ -83,7 +94,7 @@ def main() -> int:
     ok = not (i["missing"] or i["secret_hits"] or i["forbidden_files"])
     with tempfile.TemporaryDirectory() as d:
         tmp = Path(d)
-        env = {k: v for k, v in os.environ.items() if k != "OPENROUTER_API_KEY"}
+        env = {k: v for k, v in os.environ.items() if not re.search(r"KEY|TOKEN|SECRET|PASSWORD", k, re.IGNORECASE)}
         env.update(JMA_DATA_DIR=str(tmp / "data"), PATH=f"{tmp / 'venv' / 'bin'}:{os.environ['PATH']}")
         subprocess.run(["uv", "venv", "--python", "3.13", str(tmp / "venv")], check=True,
                        capture_output=True)

@@ -82,3 +82,25 @@ def test_company_sections_are_skipped_role_sections_are_not():
     raw = "About Acme:\nWe sell analytics and agents to many firms.\n\nAbout the role:\nYou will build agents in Python."
     _, ev = run(raw)
     assert {e.skill for e in ev} == {"Agents", "Python"} and len(ev) == 2
+
+
+def _lv(text: str) -> dict[str, str]:
+    full, _h, secs = textproc.build(text, False)
+    return {e.skill: e.level for e in extract.extract(full, secs)}
+
+
+def test_soft_negation_stays_in_its_own_clause() -> None:
+    assert _lv("Python is a plus; no Java experience required.") == {"Python": "preferred", "Java": "negated"}
+    assert _lv("Python preferred, Java not required.") == {"Python": "preferred", "Java": "negated"}
+    assert _lv("Kubernetes experience is helpful, but not required.") == {"Kubernetes": "preferred"}
+
+
+def test_beyond_covers_a_list_of_skills() -> None:
+    assert "SQL" not in _lv("Experience beyond basic Python and SQL.")
+
+
+def test_company_heading_filter_keeps_requirement_headings() -> None:
+    for head in ("Who We Are Looking For", "About Our Tech Stack", "About What You'll Do", "About Yourself"):
+        assert _lv(f"{head}:\n- Kubernetes is required.\n") == {"Kubernetes": "required"}, head
+    for head in ("About Us", "About the Company", "About Databricks", "Who we are"):
+        assert _lv(f"{head}:\n- Kubernetes is required.\n") == {}, head

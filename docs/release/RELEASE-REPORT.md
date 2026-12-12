@@ -21,5 +21,8 @@ Labels: **live** = real app and real browser or real data; **fixture** = synthet
 - Extractor misread "Helpful, but not required", "beyond basic X" and company "About" text: fixed, tests added.
 - Setup overflowed at narrow width: fixed.
 
+## Reviewer pass on slice 7
+Security reviewer: nothing at medium or above; low findings fixed (fixed ports, unread pipe, full environment passed to the app, uncleaned provider error text). Code reviewer: 6 findings reproduced and fixed with tests: company-heading filter dropped requirement sections, soft negation leaked across clauses, `beyond basic X and Y`, gateway crash on a non-dict error, scripts that could pass against a stale server, and benchmark/migration/offline checks that could pass without data. Extraction numbers unchanged after the fixes (93.7% / 93.7%). Not acted on: recall is reported but not gated; the committed live-check file holds 8 short employer quotes.
+
 ## Known limits
-Bare "Go" is not matched; levels are conservative (many required items read "mentioned"); backups are unencrypted and unscheduled; restore is CLI-only; no price cap is sent to OpenRouter; reviewer subagents were not run on slice 7.
+Bare "Go" is not matched; levels are conservative (many required items read "mentioned"); backups are unencrypted and unscheduled; restore is CLI-only; no price cap is sent to OpenRouter; a code and a security reviewer ran on slice 7; their confirmed findings are fixed (see below).

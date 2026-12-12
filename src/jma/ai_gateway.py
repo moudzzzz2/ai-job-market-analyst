@@ -128,8 +128,10 @@ class OpenRouterProvider:
             if r.status_code == 429:
                 raise ProviderError("rate", "OpenRouter rate limit", True)
             if r.status_code in (400, 403, 404):
+                why = str(err.get("message", "")) if isinstance(err, dict) else str(err or "")
+                why = " ".join("".join(ch for ch in why if ch.isprintable() or ch.isspace()).split())[:160]
                 raise ProviderError("unsupported" if r.status_code != 403 else "rejected",
-                                    f"OpenRouter refused the request ({r.status_code}): {str((err or {}).get('message', ''))[:160]}".rstrip(": "), True)
+                                    f"OpenRouter refused the request ({r.status_code})" + (f": {why}" if why else ""), True)
             # 408, 5xx, or an error inside a 200: upstream work may have started, so the charge is uncertain
             raise ProviderError("ambiguous", f"OpenRouter reported an error after accepting the request ({r.status_code})", False)
         try:

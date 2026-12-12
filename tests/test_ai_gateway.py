@@ -267,3 +267,15 @@ def test_store_catalog_replaces_rows(conn):
     store_catalog(conn, [{"id": "m/1", "name": "n", "prompt_umtok": 1, "completion_umtok": 2,
                           "context_length": 3, "structured": 1, "tools": 0}], NOW)
     assert conn.execute("SELECT COUNT(*) FROM ai_models").fetchone()[0] == 1
+
+
+def test_refusal_text_survives_odd_error_shapes() -> None:
+    import httpx
+    import pytest
+
+    from jma.ai_gateway import OpenRouterProvider, ProviderError
+    for body, tail in (({"error": "bad"}, ": bad"), ({"error": {"message": "no \x00 endpoints\n found"}}, ": no endpoints found"),
+                       ({"error": {}}, ")")):
+        with pytest.raises(ProviderError) as e:
+            OpenRouterProvider._parse(httpx.Response(404, json=body))
+        assert str(e.value).endswith(tail), str(e.value)

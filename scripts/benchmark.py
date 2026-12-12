@@ -89,6 +89,13 @@ def main() -> int:
             "evidence_retrieval_all": timeit(lambda: analytics.find_evidence(conn, ["pytorch"], every)),
         }
 
+        # a fast query that returns nothing proves nothing: require data from every timed query
+        assert services.list_jobs(conn, None, 50, "kubernetes", None)["items"], "word search returned no jobs"
+        assert services.list_jobs(conn, a.jobs // 2, 50, None, None)["items"], "cursor page returned no jobs"
+        for tag, f in (("regional", gulf), ("all", every)):
+            assert analytics.find_evidence(conn, ["kubernetes" if tag == "regional" else "pytorch"], f), f"no evidence ({tag})"
+            assert analytics.rank_skills(conn, f, now), f"no ranking ({tag})"
+
         def worst(*names: str) -> float:
             return max(ops[n]["p95_ms"] for n in names)
         w = {"skill_ranking": worst("skill_ranking_regional", "skill_ranking_all"),
