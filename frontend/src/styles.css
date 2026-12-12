@@ -1,0 +1,6 @@
+body{font:16px/1.5 system-ui,sans-serif;margin:0;color:#1a1a1a}
+nav{display:flex;gap:1rem;flex-wrap:wrap;padding:.75rem 1rem;border-bottom:1px solid #ddd}
+nav a{color:#1d4ed8;text-decoration:none;padding:.25rem .5rem;border-radius:4px}
+nav a.active{background:#1d4ed8;color:#fff}
+nav a:focus-visible{outline:3px solid #f59e0b}
+main{max-width:60rem;margin:0 auto;padding:1rem}
