@@ -19,8 +19,9 @@ from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from . import __version__, db
+from . import __version__, db, services
 from .config import Settings
+from .routes import make_router
 from .worker import Worker
 
 API = "/api/v1"
@@ -64,13 +65,16 @@ def _release_lock(lock: Path) -> None:
         pass
 
 
-def create_app(settings: Settings | None = None) -> FastAPI:
+def create_app(settings: Settings | None = None, deps: services.Deps | None = None) -> FastAPI:
     settings = settings or Settings()
+    deps = deps or services.Deps()
     settings.ensure_dirs()
     conn = db.connect(settings.db_path)
     db.migrate(conn, settings.db_path, settings.backup_dir)
     startup_integrity = db.integrity_ok(conn)  # O(db size): once at startup, not per /ready
-    worker = Worker(settings.db_path, settings.worker_poll_seconds)
+    services.seed_starter_boards(conn, deps.now())
+    conn.close()  # request handlers and the worker open their own connections
+    worker = Worker(settings.db_path, settings.worker_poll_seconds, deps)
 
     @asynccontextmanager
     async def lifespan(_: FastAPI):  # type: ignore[no-untyped-def]
@@ -80,12 +84,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             yield
         finally:
             worker.stop()
-            conn.close()
             _release_lock(settings.lock_path)
 
     app = FastAPI(title="Job Market Analyst", version=__version__, lifespan=lifespan)
     app.state.settings = settings
-    app.state.conn = conn
     app.add_middleware(TrustedHostMiddleware,
                        allowed_hosts=["127.0.0.1", "localhost"])
 
@@ -123,6 +125,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return JSONResponse(error_body(request, f"http_{exc.status_code}", str(exc.detail)),
                             status_code=exc.status_code)
 
+    @app.exception_handler(services.ServiceError)
+    async def svc_err(request: Request, exc: services.ServiceError):  # type: ignore[no-untyped-def]
+        return JSONResponse(error_body(request, exc.code, exc.message), status_code=exc.status)
+
     @app.exception_handler(RequestValidationError)
     async def val_err(request: Request, exc: RequestValidationError):  # type: ignore[no-untyped-def]
         fields = ", ".join(".".join(str(p) for p in e["loc"]) for e in exc.errors())
@@ -135,7 +141,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.get(f"{API}/ready")
     def ready() -> JSONResponse:
-        r = readiness(conn, settings, startup_integrity)
+        c = db.connect(settings.db_path)
+        try:
+            r = readiness(c, settings, startup_integrity)
+        finally:
+            c.close()
         r["capabilities"] = {"openrouter": openrouter_status()}
         return JSONResponse(r, status_code=200 if r["ready"] else 503)
 
@@ -144,6 +154,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         # Same-origin bootstrap for the SPA; cross-origin pages cannot read this response (no CORS).
         return {"token": settings.launch_token}
 
+    app.include_router(make_router(settings, deps), prefix=API)
     _mount_frontend(app, settings.frontend_dir)
     return app
 

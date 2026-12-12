@@ -3,3 +3,8 @@
 - BSD sed on macOS: avoid `sed -i` with `\n`; use python for edits.
 - uvicorn re-raises SIGTERM after shutdown: cleanup belongs in the FastAPI lifespan, not in `finally` after `uvicorn.run`.
 - The Bash safety hook pattern-matches destructive command text, even inside heredoc content. Do not write recursive-delete command strings into files; reword them.
+- FastAPI: a locally defined `Annotated[..., Depends()]` alias breaks under `from __future__ import annotations` (param silently becomes a query field). Omit the future import in route modules.
+- zsh: quote URLs containing `?` in curl (otherwise "no matches found").
+- Starter board employers sort first: pick "other" test ids by `!= id`, not by list position.
+- Reviewer-suggested limits must be checked against real data: a 10 MB response cap rejected Anthropic's real Greenhouse board; live runs catch what synthetic fixtures cannot.
+- Heartbeat must run on its own thread; beating between tasks fails when one task exceeds the readiness window.

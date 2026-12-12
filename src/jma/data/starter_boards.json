@@ -1,0 +1,14 @@
+{
+  "verified_on": "2026-12-12",
+  "note": "Greenhouse boards that returned HTTP 200 with a jobs list on the verification date. None is a Gulf employer; regional coverage is not claimed.",
+  "boards": [
+    {"provider": "greenhouse", "site": "canonical", "employer": "Canonical", "hq_country": "GB"},
+    {"provider": "greenhouse", "site": "anthropic", "employer": "Anthropic", "hq_country": "US"},
+    {"provider": "greenhouse", "site": "stripe", "employer": "Stripe", "hq_country": "US"},
+    {"provider": "greenhouse", "site": "databricks", "employer": "Databricks", "hq_country": "US"},
+    {"provider": "greenhouse", "site": "cloudflare", "employer": "Cloudflare", "hq_country": "US"},
+    {"provider": "greenhouse", "site": "scaleai", "employer": "Scale AI", "hq_country": "US"},
+    {"provider": "greenhouse", "site": "elastic", "employer": "Elastic", "hq_country": "NL"},
+    {"provider": "greenhouse", "site": "gitlab", "employer": "GitLab", "hq_country": "US"}
+  ]
+}

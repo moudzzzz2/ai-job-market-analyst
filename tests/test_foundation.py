@@ -4,7 +4,7 @@ import time
 import pytest
 
 from jma import db
-from jma.cli import pick_port, running_instance
+from jma.cli import bind_socket, running_instance
 
 
 def test_health_and_ready_with_no_key(client, monkeypatch):
@@ -42,7 +42,7 @@ def test_writes_need_same_origin_and_token(client):
 def test_migrations_idempotent_and_newer_schema_refused(tmp_path):
     p = tmp_path / "d.sqlite3"
     c = db.connect(p)
-    assert db.migrate(c, p, tmp_path / "bk") == [1]
+    assert db.migrate(c, p, tmp_path / "bk") == list(range(1, db.latest_version() + 1))
     assert db.migrate(c, p, tmp_path / "bk") == []
     c.execute("INSERT INTO schema_migrations VALUES (99,'future','x')")
     with pytest.raises(db.SchemaTooNewError):
@@ -64,21 +64,31 @@ def test_pre_upgrade_backup_taken(tmp_path, monkeypatch):
     p = tmp_path / "d.sqlite3"
     c = db.connect(p)
     db.migrate(c, p, tmp_path / "bk")
-    two = db._migrations() + [(2, "0002_x.sql", "CREATE TABLE extra(x INTEGER)")]
-    monkeypatch.setattr(db, "_migrations", lambda: two)
+    cur = db.latest_version()
+    more = db._migrations() + [(cur + 1, f"{cur + 1:04d}_x.sql", "CREATE TABLE extra(x INTEGER)")]
+    monkeypatch.setattr(db, "_migrations", lambda: more)
     db.migrate(c, p, tmp_path / "bk")
-    assert list((tmp_path / "bk").glob("pre-upgrade-v1-d-*.sqlite3"))
+    assert list((tmp_path / "bk").glob(f"pre-upgrade-v{cur}-d-*.sqlite3"))
 
 
 def test_port_fallback_when_occupied():
-    import socket
-    s = socket.socket()
-    s.bind(("127.0.0.1", 0))
-    busy = s.getsockname()[1]
+    first = bind_socket("127.0.0.1", 18765)
+    busy = first.getsockname()[1]
+    second = bind_socket("127.0.0.1", busy)  # live listener holds it: must move on
     try:
-        assert pick_port("127.0.0.1", busy) != busy
+        assert second.getsockname()[1] != busy
     finally:
-        s.close()
+        first.close()
+        second.close()
+
+
+def test_port_reusable_right_after_close():
+    s = bind_socket("127.0.0.1", 18800)
+    port = s.getsockname()[1]
+    s.close()
+    again = bind_socket("127.0.0.1", port)
+    assert again.getsockname()[1] == port
+    again.close()
 
 
 def test_stale_lock_is_not_a_running_instance(tmp_path):

@@ -19,19 +19,18 @@ import uvicorn
 from .config import Settings
 
 
-def _port_free(host: str, port: int) -> bool:
-    with socket.socket() as s:
-        try:
-            s.bind((host, port))
-            return True
-        except OSError:
-            return False
-
-
-def pick_port(host: str, preferred: int, tries: int = 20) -> int:
+def bind_socket(host: str, preferred: int, tries: int = 20) -> socket.socket:
+    """Bind once and hand the socket to uvicorn: no probe/bind race. SO_REUSEADDR only skips
+    TIME_WAIT leftovers; a live listener on the port still makes bind fail."""
     for p in range(preferred, preferred + tries):
-        if _port_free(host, p):
-            return p
+        s = socket.socket()
+        s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        try:
+            s.bind((host, p))
+            s.listen(128)
+            return s
+        except OSError:
+            s.close()
     raise SystemExit(f"No free loopback port in {preferred}-{preferred + tries - 1}. "
                      "Pass --port with a free port.")
 
@@ -103,7 +102,8 @@ def start(args: argparse.Namespace) -> int:
         if not args.no_browser:
             webbrowser.open(url)
         return 0
-    settings.port = pick_port(settings.host, args.port)
+    sock = bind_socket(settings.host, args.port)
+    settings.port = sock.getsockname()[1]
     if settings.port != args.port:
         print(f"Port {args.port} is busy; using {settings.port}")
     from .app import create_app
@@ -117,7 +117,8 @@ def start(args: argparse.Namespace) -> int:
     if not args.no_browser:
         threading.Thread(target=_open_when_up, args=(settings, url), daemon=True).start()
     try:
-        uvicorn.run(app, host=settings.host, port=settings.port, log_level="warning")
+        server = uvicorn.Server(uvicorn.Config(app, log_level="warning"))
+        server.run(sockets=[sock])
     finally:  # clean shutdown: SIGINT/SIGTERM make uvicorn return, lifespan stops the worker
         settings.lock_path.unlink(missing_ok=True)
     return 0

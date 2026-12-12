@@ -1,0 +1,349 @@
+{
+ "version": "1",
+ "skills": {
+  "Python": {
+   "category": "language",
+   "aliases": [
+    "python",
+    "python3"
+   ]
+  },
+  "TypeScript": {
+   "category": "language",
+   "aliases": [
+    "typescript"
+   ]
+  },
+  "JavaScript": {
+   "category": "language",
+   "aliases": [
+    "javascript"
+   ]
+  },
+  "Java": {
+   "category": "language",
+   "aliases": [
+    "java"
+   ]
+  },
+  "Rust": {
+   "category": "language",
+   "aliases": [
+    "rust"
+   ]
+  },
+  "Golang": {
+   "category": "language",
+   "aliases": [
+    "golang"
+   ]
+  },
+  "C++": {
+   "category": "language",
+   "aliases": [
+    "c++"
+   ]
+  },
+  "SQL": {
+   "category": "language",
+   "aliases": [
+    "sql"
+   ]
+  },
+  "PostgreSQL": {
+   "category": "database",
+   "aliases": [
+    "postgres",
+    "postgresql"
+   ]
+  },
+  "MySQL": {
+   "category": "database",
+   "aliases": [
+    "mysql"
+   ]
+  },
+  "MongoDB": {
+   "category": "database",
+   "aliases": [
+    "mongodb"
+   ]
+  },
+  "Redis": {
+   "category": "database",
+   "aliases": [
+    "redis"
+   ]
+  },
+  "Vector databases": {
+   "category": "database",
+   "aliases": [
+    "chroma",
+    "milvus",
+    "pgvector",
+    "pinecone",
+    "qdrant",
+    "vector database",
+    "vector databases",
+    "vector db",
+    "vector store",
+    "weaviate"
+   ]
+  },
+  "Elasticsearch": {
+   "category": "database",
+   "aliases": [
+    "elasticsearch",
+    "opensearch"
+   ]
+  },
+  "Kubernetes": {
+   "category": "infra",
+   "aliases": [
+    "k8s",
+    "kubernetes"
+   ]
+  },
+  "Docker": {
+   "category": "infra",
+   "aliases": [
+    "containers",
+    "docker"
+   ]
+  },
+  "AWS": {
+   "category": "cloud",
+   "aliases": [
+    "amazon web services",
+    "aws"
+   ]
+  },
+  "GCP": {
+   "category": "cloud",
+   "aliases": [
+    "gcp",
+    "google cloud"
+   ]
+  },
+  "Azure": {
+   "category": "cloud",
+   "aliases": [
+    "azure"
+   ]
+  },
+  "Terraform": {
+   "category": "infra",
+   "aliases": [
+    "terraform"
+   ]
+  },
+  "CI/CD": {
+   "category": "infra",
+   "aliases": [
+    "ci/cd",
+    "continuous integration"
+   ]
+  },
+  "Linux": {
+   "category": "infra",
+   "aliases": [
+    "linux"
+   ]
+  },
+  "Git": {
+   "category": "tool",
+   "aliases": [
+    "git",
+    "github"
+   ]
+  },
+  "MLOps": {
+   "category": "ml",
+   "aliases": [
+    "ml ops",
+    "mlops"
+   ]
+  },
+  "Machine learning": {
+   "category": "ml",
+   "aliases": [
+    "machine learning",
+    "ml"
+   ]
+  },
+  "Deep learning": {
+   "category": "ml",
+   "aliases": [
+    "deep learning"
+   ]
+  },
+  "PyTorch": {
+   "category": "ml",
+   "aliases": [
+    "pytorch"
+   ]
+  },
+  "TensorFlow": {
+   "category": "ml",
+   "aliases": [
+    "tensorflow"
+   ]
+  },
+  "scikit-learn": {
+   "category": "ml",
+   "aliases": [
+    "scikit-learn",
+    "sklearn"
+   ]
+  },
+  "Hugging Face": {
+   "category": "ml",
+   "aliases": [
+    "hugging face",
+    "huggingface",
+    "transformers library"
+   ]
+  },
+  "LLMs": {
+   "category": "genai",
+   "aliases": [
+    "large language model",
+    "large language models",
+    "llm",
+    "llms"
+   ]
+  },
+  "RAG": {
+   "category": "genai",
+   "aliases": [
+    "rag",
+    "retrieval augmented generation",
+    "retrieval-augmented generation"
+   ]
+  },
+  "Fine-tuning": {
+   "category": "genai",
+   "aliases": [
+    "fine tuning",
+    "fine-tune",
+    "fine-tuned",
+    "fine-tuning",
+    "finetuning"
+   ]
+  },
+  "Prompt engineering": {
+   "category": "genai",
+   "aliases": [
+    "prompt design",
+    "prompt engineering"
+   ]
+  },
+  "LangChain": {
+   "category": "genai",
+   "aliases": [
+    "langchain"
+   ]
+  },
+  "LangGraph": {
+   "category": "genai",
+   "aliases": [
+    "langgraph"
+   ]
+  },
+  "Agents": {
+   "category": "genai",
+   "aliases": [
+    "agentic",
+    "agents",
+    "ai agents",
+    "llm agents",
+    "multi-agent"
+   ]
+  },
+  "Evaluation": {
+   "category": "genai",
+   "aliases": [
+    "evals",
+    "evaluation",
+    "llm evaluation",
+    "model evaluation"
+   ]
+  },
+  "NLP": {
+   "category": "ml",
+   "aliases": [
+    "natural language processing",
+    "nlp"
+   ]
+  },
+  "Computer vision": {
+   "category": "ml",
+   "aliases": [
+    "computer vision"
+   ]
+  },
+  "Reinforcement learning": {
+   "category": "ml",
+   "aliases": [
+    "reinforcement learning",
+    "rlhf"
+   ]
+  },
+  "FastAPI": {
+   "category": "framework",
+   "aliases": [
+    "fastapi"
+   ]
+  },
+  "React": {
+   "category": "framework",
+   "aliases": [
+    "react",
+    "reactjs"
+   ]
+  },
+  "Node.js": {
+   "category": "framework",
+   "aliases": [
+    "node.js",
+    "nodejs"
+   ]
+  },
+  "Spark": {
+   "category": "data",
+   "aliases": [
+    "apache spark",
+    "pyspark",
+    "spark"
+   ]
+  },
+  "Airflow": {
+   "category": "data",
+   "aliases": [
+    "airflow"
+   ]
+  },
+  "Data pipelines": {
+   "category": "data",
+   "aliases": [
+    "data pipeline",
+    "data pipelines",
+    "etl"
+   ]
+  },
+  "REST APIs": {
+   "category": "tool",
+   "aliases": [
+    "rest api",
+    "rest apis",
+    "restful"
+   ]
+  },
+  "gRPC": {
+   "category": "tool",
+   "aliases": [
+    "grpc"
+   ]
+  }
+ }
+}

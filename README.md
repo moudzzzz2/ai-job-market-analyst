@@ -1,7 +1,7 @@
 # Personal AI Job Market Analyst
 
 Local app: collect public employer job boards, measure skill demand, ask cited questions.
-Status: **slice 0 (foundation)** — launcher, health, migrations, setup screen. Boards, analytics and AI come in later slices.
+Status: **slice 1** — Greenhouse boards, manual import, refresh queue, job explorer with highlighted skill passages. Lever/Ashby, analytics and AI come in later slices. Evidence: `docs/evidence/`.
 
 ## Supported environment
 macOS 26.7 (Apple Silicon), Python 3.13 (pinned, `.python-version`), Node 24, pnpm 12, uv 0.10, SQLite 3.53 with FTS5.
@@ -29,3 +29,11 @@ The OpenRouter key is read only from the `OPENROUTER_API_KEY` environment variab
 - Migrations: numbered SQL files, one transaction each, pre-upgrade backup when data exists, refuses a newer schema.
 - One error envelope: `{error:{code,message,request_id,retry}}`.
 - `/api/v1/ready` reports database, migrations, FTS5 and worker; OpenRouter is a separate capability so the app starts offline.
+
+## Slice 1 design notes
+- **Offsets:** Unicode code-point indexes into the stored NFC text, half-open `[start, end)`. The API ships pre-split segments so the browser never slices by UTF-16 units.
+- **Publication:** one short `BEGIN IMMEDIATE` transaction per board; the worker's attempt token is checked inside it, so a stalled worker's late commit is dropped. Network I/O happens outside transactions.
+- **Closure:** a listing missing from a *complete* board read becomes inactive; a read whose count disagrees with the provider's total keeps prior listings and marks the board stale. Manual imports are never closed by a board read.
+- **Extraction:** versioned alias dictionary (`src/jma/data/skills.v1.json`), word-boundary match, level per sentence (negated > preferred > required > section default > mentioned). Known ceilings: one negated sentence suppresses all skills in it; `Go`/`R`/`C` are not matched; `React`/`Spark`/`Rust`/`Git` need an initial capital. Precision is not yet measured.
+- **Per-request SQLite connections** (no shared transactions across threads). Launcher binds its socket once and hands it to uvicorn.
+- **Starter boards** are Greenhouse employers verified 2026-12-12; none is a Gulf employer.
