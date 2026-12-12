@@ -506,8 +506,12 @@ def n_validate(state: QState, config: RunnableConfig) -> dict[str, Any]:
         pids = [p for p in plan["passage_ids"] if p in {c["passage_id"] for c in run.claims}]
         sk = safe_text(plan["skill"], 60)
         exercise, test = safe_text(plan["exercise"], 500), safe_text(plan["completion_test"], 300)
-        if fids and exercise and test and sk and any(sk.lower() in facts[f].label.lower() for f in fids):
-            action = {"skill": sk, "exercise": exercise, "completion_test": test,
+        # Real models write a phrase ("RAG pipelines over job postings"), not a bare skill name: tie the task to a
+        # cited measured skill whose name appears in it as a whole word, and show that measured name.
+        tied = next((n for f in fids if (n := re.split(r"\s*\(", facts[f].label)[0].strip())
+                     and re.search(rf"(?<![A-Za-z0-9]){re.escape(n)}(?![A-Za-z0-9])", sk, re.IGNORECASE)), None)
+        if fids and exercise and test and sk and tied:
+            action = {"skill": tied, "exercise": exercise, "completion_test": test,
                       "label": "Suggested practice (a recommendation, not employer wording)",
                       "fact_ids": fids, "passage_ids": pids}
         else:

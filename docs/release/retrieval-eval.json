@@ -1,0 +1,184 @@
+{
+ "queries": 15,
+ "k": 8,
+ "per_skill": [
+  {
+   "skill": "Agents",
+   "returned": 8,
+   "relevant": 8,
+   "precision": 1.0,
+   "employers": 8,
+   "offsets_ok": 8
+  },
+  {
+   "skill": "Python",
+   "returned": 8,
+   "relevant": 8,
+   "precision": 1.0,
+   "employers": 8,
+   "offsets_ok": 8
+  },
+  {
+   "skill": "Machine learning",
+   "returned": 8,
+   "relevant": 8,
+   "precision": 1.0,
+   "employers": 8,
+   "offsets_ok": 8
+  },
+  {
+   "skill": "Evaluation",
+   "returned": 8,
+   "relevant": 8,
+   "precision": 1.0,
+   "employers": 8,
+   "offsets_ok": 8
+  },
+  {
+   "skill": "LLMs",
+   "returned": 8,
+   "relevant": 8,
+   "precision": 1.0,
+   "employers": 8,
+   "offsets_ok": 8
+  },
+  {
+   "skill": "AWS",
+   "returned": 8,
+   "relevant": 8,
+   "precision": 1.0,
+   "employers": 8,
+   "offsets_ok": 8
+  },
+  {
+   "skill": "SQL",
+   "returned": 8,
+   "relevant": 8,
+   "precision": 1.0,
+   "employers": 8,
+   "offsets_ok": 8
+  },
+  {
+   "skill": "GCP",
+   "returned": 8,
+   "relevant": 8,
+   "precision": 1.0,
+   "employers": 8,
+   "offsets_ok": 8
+  },
+  {
+   "skill": "Azure",
+   "returned": 8,
+   "relevant": 8,
+   "precision": 1.0,
+   "employers": 8,
+   "offsets_ok": 8
+  },
+  {
+   "skill": "Java",
+   "returned": 8,
+   "relevant": 8,
+   "precision": 1.0,
+   "employers": 8,
+   "offsets_ok": 8
+  },
+  {
+   "skill": "Kubernetes",
+   "returned": 8,
+   "relevant": 8,
+   "precision": 1.0,
+   "employers": 8,
+   "offsets_ok": 8
+  },
+  {
+   "skill": "CI/CD",
+   "returned": 8,
+   "relevant": 8,
+   "precision": 1.0,
+   "employers": 8,
+   "offsets_ok": 8
+  },
+  {
+   "skill": "JavaScript",
+   "returned": 8,
+   "relevant": 8,
+   "precision": 1.0,
+   "employers": 8,
+   "offsets_ok": 8
+  },
+  {
+   "skill": "TypeScript",
+   "returned": 8,
+   "relevant": 8,
+   "precision": 1.0,
+   "employers": 8,
+   "offsets_ok": 8
+  },
+  {
+   "skill": "Linux",
+   "returned": 8,
+   "relevant": 8,
+   "precision": 1.0,
+   "employers": 8,
+   "offsets_ok": 8
+  }
+ ],
+ "mean_precision_at_k": 1.0,
+ "min_precision": 1.0,
+ "mean_distinct_employers": 8,
+ "empty_queries": [],
+ "unqueryable": [],
+ "offset_integrity": "120/120",
+ "latency_ms": {
+  "p50": 66.3,
+  "max": 359.1
+ },
+ "label_recall_400_window": {
+  "found": 90,
+  "of": 142,
+  "rate": 0.634,
+  "missed": [
+   "Golang@job1",
+   "Java@job2",
+   "Golang@job2",
+   "Python@job5",
+   "Agents@job5",
+   "Data pipelines@job5",
+   "Python@job6",
+   "Evaluation@job6",
+   "Python@job7",
+   "Golang@job7",
+   "C++@job7 (unqueryable)",
+   "Kubernetes@job7",
+   "Golang@job12",
+   "Evaluation@job15",
+   "Python@job15",
+   "C++@job15 (unqueryable)",
+   "Data pipelines@job15",
+   "LLMs@job16",
+   "Agents@job17",
+   "Agents@job18",
+   "Agents@job19",
+   "Python@job20",
+   "Golang@job20",
+   "C++@job20 (unqueryable)",
+   "AWS@job20",
+   "Agents@job20",
+   "Agents@job21",
+   "Golang@job21",
+   "Python@job21",
+   "CI/CD@job21",
+   "GCP@job21",
+   "Data pipelines@job21",
+   "Agents@job22",
+   "AWS@job22",
+   "Evaluation@job22",
+   "LLMs@job23",
+   "Machine learning@job23",
+   "LLMs@job24",
+   "Agents@job24",
+   "Python@job24"
+  ]
+ },
+ "note": "lexical relevance only; recall window is the 400 best-ranked passages over the whole dataset, so very common skills can miss labelled jobs by rank, not by absence"
+}

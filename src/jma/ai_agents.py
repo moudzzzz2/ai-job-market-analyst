@@ -95,7 +95,7 @@ class PlannerIn(_Model):
 
 
 class PlannerOut(_Model):
-    skill: str
+    skill: str = Field(description="Exactly one skill name taken from the cited facts, such as 'Python' or 'RAG'")
     blocks: list[PlanBlock] = Field(max_length=4)
     exercise: str
     completion_test: str

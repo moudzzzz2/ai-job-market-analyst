@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-12T20:38:39+00:00",
+  "date": "2026-12-12T22:07:42+00:00",
   "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
   "machine": "arm64",
   "python": "3.13.12",
   "sqlite": "3.53.4",
-  "seed_seconds": 16.2,
+  "seed_seconds": 16.0,
   "counts": {
     "jobs": 10000,
     "posting_versions": 10000,
@@ -14,21 +14,21 @@
   "operations": {
     "skill_ranking_regional": {
       "runs": 30,
-      "p50_ms": 141.5,
-      "p95_ms": 162.2,
-      "max_ms": 167.8
+      "p50_ms": 140.6,
+      "p95_ms": 176.8,
+      "max_ms": 191.8
     },
     "skill_ranking_all": {
       "runs": 30,
-      "p50_ms": 328.1,
-      "p95_ms": 420.0,
-      "max_ms": 437.9
+      "p50_ms": 321.5,
+      "p95_ms": 445.1,
+      "max_ms": 498.6
     },
     "job_page": {
       "runs": 30,
-      "p50_ms": 16.2,
-      "p95_ms": 18.1,
-      "max_ms": 19.9
+      "p50_ms": 16.4,
+      "p95_ms": 17.2,
+      "max_ms": 17.2
     },
     "job_page_cursor": {
       "runs": 30,
@@ -38,21 +38,21 @@
     },
     "evidence_retrieval": {
       "runs": 30,
-      "p50_ms": 40.1,
-      "p95_ms": 41.0,
-      "max_ms": 42.3
+      "p50_ms": 39.8,
+      "p95_ms": 49.9,
+      "max_ms": 60.9
     },
     "evidence_retrieval_all": {
       "runs": 30,
-      "p50_ms": 63.4,
-      "p95_ms": 67.6,
-      "max_ms": 124.9
+      "p50_ms": 62.9,
+      "p95_ms": 72.9,
+      "max_ms": 77.7
     }
   },
   "worst_p95_ms": {
-    "skill_ranking": 420.0,
-    "job_page": 18.1,
-    "evidence_retrieval": 67.6
+    "skill_ranking": 445.1,
+    "job_page": 17.2,
+    "evidence_retrieval": 72.9
   },
   "targets_ms": {
     "skill_ranking": 1000,

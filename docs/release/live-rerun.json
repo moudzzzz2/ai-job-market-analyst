@@ -1,0 +1,39 @@
+[
+ {
+  "q": "What should I study to get an AI/ML engineer job at these companies?",
+  "status": "partial",
+  "calls": 6,
+  "cost_micro": 5607,
+  "interp": 0,
+  "actions": 0,
+  "unfinished": [
+   "evidence_researcher: the model's answer was unusable",
+   "claims_reviewer: the model's answer was unusable",
+   "An interpretation was withheld because it was not reviewed.",
+   "The suggested practice task was withheld: no reviewed supporting statement."
+  ]
+ },
+ {
+  "q": "Which skills matter most for backend roles, and what should I practise first?",
+  "status": "partial",
+  "calls": 6,
+  "cost_micro": 5127,
+  "interp": 1,
+  "actions": 1,
+  "unfinished": [
+   "evidence_researcher: the model's answer was unusable",
+   "An interpretation was withheld: reviewer verdict insufficient."
+  ]
+ },
+ {
+  "q": "What should I learn for LLM application roles?",
+  "status": "partial",
+  "calls": 6,
+  "cost_micro": 5398,
+  "interp": 4,
+  "actions": 1,
+  "unfinished": [
+   "evidence_researcher: the model's answer was unusable"
+  ]
+ }
+]

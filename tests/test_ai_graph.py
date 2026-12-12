@@ -491,3 +491,26 @@ def test_preferred_level_reports_preferred_employers(world):
     ids = run_tool(scope, "market_analyst", "rank_skills", {"skills": ["RAG"], "level": "preferred"})["fact_ids"]
     f = scope.facts.items[ids[0]]
     assert f.employers <= f.numerator
+
+
+def _phrased_planner(skill):
+    def f(req):
+        base = planner_reply(req)
+        body = json.loads(base.content)
+        body["skill"] = skill
+        return reply(body)
+    return f
+
+
+def test_planner_skill_phrase_is_tied_to_the_measured_skill_it_names(world):
+    big_market(world.conn)
+    script(world, PlannerOut=[_phrased_planner("RAG pipelines over job postings")])
+    r = ask(world)["result"]
+    assert r["study_actions"][0]["skill"] == "RAG"  # shown as the measured skill, not the model's phrase
+
+
+def test_planner_skill_naming_no_measured_skill_is_withheld(world):
+    big_market(world.conn)
+    script(world, PlannerOut=[_phrased_planner("Public speaking")])
+    r = ask(world)["result"]
+    assert r["study_actions"] == [] and any("practice task was withheld" in u for u in r["unfinished"])
