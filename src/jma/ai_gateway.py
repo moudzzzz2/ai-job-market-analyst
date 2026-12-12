@@ -97,7 +97,7 @@ class OpenRouterProvider:
         if not key:
             raise ProviderError("auth", "OPENROUTER_API_KEY is not set", True)
         body = {"model": req.model, "messages": req.messages, "max_tokens": req.max_tokens,
-                "temperature": 0, "usage": {"include": True},
+                "usage": {"include": True},  # no temperature: some routes refuse it under require_parameters
                 "provider": {"require_parameters": True},
                 "response_format": {"type": "json_schema", "json_schema": {
                     "name": req.schema_name, "strict": True, "schema": req.schema}}}
@@ -129,7 +129,7 @@ class OpenRouterProvider:
                 raise ProviderError("rate", "OpenRouter rate limit", True)
             if r.status_code in (400, 403, 404):
                 raise ProviderError("unsupported" if r.status_code != 403 else "rejected",
-                                    f"OpenRouter refused the request ({r.status_code})", True)
+                                    f"OpenRouter refused the request ({r.status_code}): {str((err or {}).get('message', ''))[:160]}".rstrip(": "), True)
             # 408, 5xx, or an error inside a 200: upstream work may have started, so the charge is uncertain
             raise ProviderError("ambiguous", f"OpenRouter reported an error after accepting the request ({r.status_code})", False)
         try:
