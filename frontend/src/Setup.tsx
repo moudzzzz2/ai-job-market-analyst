@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { api, ApiFailure, getReady, type Board, type ImportPreview, type Ready, type Run } from "./api";
+import { api, ApiFailure, getReady, type Board, type ImportPreview, type Ready, type Run, type TestResult } from "./api";
 
 const when = (s: string | null) => (s ? new Date(s).toLocaleString() : "never");
 const errText = (e: unknown) => (e instanceof ApiFailure ? `${e.message}${e.error ? ` (request ${e.error.request_id})` : ""}` : "Cannot reach the local service.");
@@ -27,6 +27,8 @@ function Boards({ onChanged }: { onChanged: () => void }) {
   const [url, setUrl] = useState("");
   const [employer, setEmployer] = useState("");
   const timer = useRef<number | null>(null);
+  const [test, setTest] = useState<TestResult | null>(null);
+  const [testing, setTesting] = useState(false);
 
   const load = useCallback(() => api<{ items: Board[] }>("/boards").then((r) => setBoards(r.items)).catch((e) => setMsg(errText(e))), []);
   useEffect(() => { load(); return () => { if (timer.current) window.clearTimeout(timer.current); }; }, [load]);
@@ -47,6 +49,13 @@ function Boards({ onChanged }: { onChanged: () => void }) {
     } catch (e) { setMsg(errText(e)); }
   };
 
+  const runTest = async () => {
+    setMsg(null); setTest(null); setTesting(true);
+    try { setTest(await api<TestResult>("/boards/test", { method: "POST", body: { url } })); }
+    catch (e) { setMsg(errText(e)); }
+    finally { setTesting(false); }
+  };
+
   const add = async (ev: React.FormEvent) => {
     ev.preventDefault();
     setMsg(null);
@@ -65,7 +74,7 @@ function Boards({ onChanged }: { onChanged: () => void }) {
       <button onClick={() => refresh()} disabled={busy}>{busy ? "Refreshing…" : "Refresh all boards"}</button>
       <div role="status" aria-live="polite">
         {run && <p>Run {run.id}: <strong>{run.status}</strong>{run.boards.map((b) => (
-          <span key={b.board_id} className="chip">{b.employer}: {b.status}{b.counts ? ` (+${b.counts.new} new, ${b.counts.changed} changed, ${b.counts.inactive} closed)` : ""}{b.error ? ` — ${b.error}` : ""}</span>
+          <span key={b.board_id} className="chip">{b.employer}: {b.status}{b.counts ? ` (+${b.counts.new} new, ${b.counts.merged} merged, ${b.counts.changed} changed, ${b.counts.inactive} closed)` : ""}{b.error ? ` — ${b.error}` : ""}</span>
         ))}</p>}
         {msg && <p>{msg}</p>}
       </div>
@@ -87,8 +96,12 @@ function Boards({ onChanged }: { onChanged: () => void }) {
         <h3>Add a board</h3>
         <label>Careers-board link <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://boards.greenhouse.io/company" required size={44} /></label>{" "}
         <label>Employer name (optional) <input value={employer} onChange={(e) => setEmployer(e.target.value)} /></label>{" "}
-        <button type="submit">Add board</button>
+        <button type="submit">Add board</button>{" "}
+        <button type="button" onClick={runTest} disabled={!url || testing}>{testing ? "Testing…" : "Test connection"}</button>
       </form>
+      <div role="status" aria-live="polite">{test && (test.ok
+        ? <p>Reachable ({test.provider}/{test.site}{test.region !== "global" ? `, ${test.region}` : ""}): {test.postings} posting(s){test.complete ? "" : " — read incomplete"}{test.sample_titles?.length ? `, e.g. ${test.sample_titles.join("; ")}` : ""}. Nothing was saved.</p>
+        : <p role="alert">Not reachable ({test.provider}/{test.site}): {test.error}</p>)}</div>
     </section>
   );
 }

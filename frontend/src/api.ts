@@ -53,8 +53,13 @@ export interface JobDetail {
   fetched_at: string; published_at: string | null; locations: string[]; user_maintained: boolean;
   sections: { id: number; heading: string; kind: string; segments: Segment[] }[];
   skills: { evidence_id: number; skill: string; level: string; quote: string; section_id: number }[];
+  sources: Source[]; meta: Record<string, string>;
 }
 export interface ImportPreview {
   normalized: Record<string, string>; preview_hash: string; skills: string[]; sections: string[];
   duplicates: { job_id: number; title: string; employer: string }[]; label: string;
 }
+
+export interface Source { id: number; provider: string; site: string; url: string | null; active: boolean; user_maintained: boolean; first_seen: string; last_seen: string; requisition_id: string | null }
+export interface MergeCandidate { id: number; reason: string; employer: string; a_id: number; a_title: string; b_id: number; b_title: string; a_sources: Source[]; b_sources: Source[]; a_locations: string[]; b_locations: string[] }
+export interface TestResult { ok: boolean; provider: string; site: string; region: string; error?: string; postings?: number; complete?: boolean; note?: string | null; sample_titles?: string[]; employer_guess?: string | null }

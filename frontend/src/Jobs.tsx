@@ -1,6 +1,31 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useParams, useSearchParams } from "react-router-dom";
-import { api, ApiFailure, type JobDetail, type JobList } from "./api";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { api, ApiFailure, type JobDetail, type JobList, type MergeCandidate } from "./api";
+
+function Duplicates({ onChanged }: { onChanged: () => void }) {
+  const [items, setItems] = useState<MergeCandidate[]>([]);
+  const [msg, setMsg] = useState<string | null>(null);
+  const load = () => api<{ items: MergeCandidate[] }>("/merge-candidates").then((r) => setItems(r.items)).catch(() => setItems([]));
+  useEffect(() => { load(); }, []);
+  const decide = async (id: number, action: "merge" | "dismiss") => {
+    try { await api(`/merge-candidates/${id}`, { method: "POST", body: { action } }); setMsg(action === "merge" ? "Merged." : "Dismissed."); await load(); onChanged(); }
+    catch (e) { setMsg(e instanceof ApiFailure ? e.message : "Cannot reach the local service."); }
+  };
+  if (items.length === 0 && !msg) return null;
+  return (
+    <section aria-labelledby="h-dups">
+      <h2 id="h-dups">Possible duplicates to review ({items.length})</h2>
+      <div role="status" aria-live="polite">{msg}</div>
+      <ul>{items.map((c) => (
+        <li key={c.id}>
+          {c.employer}: <Link to={`/jobs/${c.a_id}`}>{c.a_title}</Link> ({c.a_sources.map((s) => s.provider).join(", ")}; {c.a_locations.join(", ")}) vs{" "}
+          <Link to={`/jobs/${c.b_id}`}>{c.b_title}</Link> ({c.b_sources.map((s) => s.provider).join(", ")}; {c.b_locations.join(", ")}) — {c.reason}.{" "}
+          <button onClick={() => decide(c.id, "merge")}>Same opening: merge</button>{" "}
+          <button onClick={() => decide(c.id, "dismiss")}>Different openings</button>
+        </li>))}</ul>
+    </section>
+  );
+}
 
 export function JobList_() {
   const [sp, setSp] = useSearchParams();
@@ -41,6 +66,7 @@ export function JobList_() {
   return (
     <section aria-labelledby="h-jobs">
       <h1 id="h-jobs">Job explorer</h1>
+      <Duplicates onChanged={() => setSp(new URLSearchParams(sp))} />
       <form onSubmit={submit} role="search">
         <label>Search descriptions <input value={text} onChange={(e) => setText(e.target.value)} /></label>{" "}
         <button type="submit">Search</button>{" "}
@@ -65,6 +91,12 @@ export function JobPage() {
   const [err, setErr] = useState<string | null>(null);
   const [sel, setSel] = useState<number | null>(null);
   const head = useRef<HTMLHeadingElement>(null);
+  const [splitMsg, setSplitMsg] = useState<string | null>(null);
+  const navigate = useNavigate();
+  const split = async (sourceId: number) => {
+    try { const r = await api<{ job_id: number }>(`/jobs/${id}/split`, { method: "POST", body: { source_posting_id: sourceId } }); navigate(`/jobs/${r.job_id}`); }
+    catch (e) { setSplitMsg(e instanceof ApiFailure ? e.message : "Cannot reach the local service."); }
+  };
   useEffect(() => {
     let live = true;
     setJob(null); setErr(null);
@@ -82,6 +114,12 @@ export function JobPage() {
       <h1 id="h-job" tabIndex={-1} ref={head}>{job.title}</h1>
       <p>{job.employer}{job.locations.length ? ` · ${job.locations.join("; ")}` : ""}{!job.active && " · CLOSED (archived text)"}</p>
       <p>Version {job.version_no} · collected {new Date(job.fetched_at).toLocaleString()}{job.published_at ? ` · published ${new Date(job.published_at).toLocaleDateString()}` : " · publication date unknown"}{job.user_maintained ? " · user-maintained entry" : ""}{job.url && /^https:\/\//i.test(job.url) && <> · <a href={job.url} target="_blank" rel="noreferrer noopener">Employer posting</a></>}</p>
+      <h2>Sources ({job.sources.length})</h2>
+      <ul>{job.sources.map((s) => (
+        <li key={s.id}>{s.user_maintained ? "manual import" : `${s.provider}/${s.site}`} — {s.active ? "active" : "no longer listed"} · first seen {new Date(s.first_seen).toLocaleDateString()}, last seen {new Date(s.last_seen).toLocaleDateString()}{s.requisition_id ? ` · requisition ${s.requisition_id}` : ""}
+          {s.url && /^https:\/\//i.test(s.url) && <> · <a href={s.url} target="_blank" rel="noreferrer noopener">link</a></>}
+          {job.sources.length > 1 && <> <button onClick={() => split(s.id)}>Not the same opening: split</button></>}</li>))}</ul>
+      {splitMsg && <p role="status" aria-live="polite">{splitMsg}</p>}
       <h2>Skills found</h2>
       {skills.length === 0 ? <p>No tracked skills found in this listing.</p> : (
         <ul className="skills">{skills.map((s) => (

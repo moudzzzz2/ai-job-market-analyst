@@ -34,9 +34,9 @@ def refresh(conn, deps, ids=None):
 # ------------------------------------------------------------ adapter contract
 
 def test_parse_board_urls():
-    assert adapters.parse_board_url("https://boards.greenhouse.io/Canonical") == ("greenhouse", "canonical")
-    assert adapters.parse_board_url("https://job-boards.greenhouse.io/x/jobs/1") == ("greenhouse", "x")
-    assert adapters.parse_board_url("https://boards-api.greenhouse.io/v1/boards/foo/jobs") == ("greenhouse", "foo")
+    assert adapters.parse_board_url("https://boards.greenhouse.io/Canonical") == ("greenhouse", "canonical", "global")
+    assert adapters.parse_board_url("https://job-boards.greenhouse.io/x/jobs/1") == ("greenhouse", "x", "global")
+    assert adapters.parse_board_url("https://boards-api.greenhouse.io/v1/boards/foo/jobs") == ("greenhouse", "foo", "global")
     assert adapters.parse_board_url("https://jobs.lever.co/acme")[0] == "lever"
     for bad in ("http://boards.greenhouse.io/x", "https://evil.example/x", "https://boards.greenhouse.io/",
                 "https://boards.greenhouse.io/a b", "ftp://x"):
@@ -119,7 +119,7 @@ def test_repeat_refresh_creates_nothing_new(conn):
     assert r1["status"] == "succeeded" and r1["boards"][0]["counts"]["new"] == 2
     snap = counts(conn)
     r2 = refresh(conn, deps, [b])
-    assert r2["boards"][0]["counts"] == {"new": 0, "changed": 0, "unchanged": 2, "inactive": 0}
+    assert r2["boards"][0]["counts"] == {"new": 0, "merged": 0, "changed": 0, "unchanged": 2, "inactive": 0}
     assert counts(conn) == snap
 
 

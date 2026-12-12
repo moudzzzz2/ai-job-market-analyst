@@ -8,3 +8,7 @@
 - Starter board employers sort first: pick "other" test ids by `!= id`, not by list position.
 - Reviewer-suggested limits must be checked against real data: a 10 MB response cap rejected Anthropic's real Greenhouse board; live runs catch what synthetic fixtures cannot.
 - Heartbeat must run on its own thread; beating between tasks fails when one task exceeds the readiness window.
+
+- Never merge on requisition id within one board: Stripe/Canonical reuse one id across many openings (found live, 1,298 false merges).
+- Probe real boards before trusting a dedup or cap rule; synthetic fixtures passed while live data failed.
+- Bump extract.EXTRACTOR_VERSION on any rule or dictionary change; startup re-derives stale versions.

@@ -52,3 +52,13 @@ def test_react_verb_not_skill():
 def test_plain_text_headings():
     _, ev = run("About us\nWe build things.\nRequirements:\n- Python\n- Docker\n")
     assert levels(ev) == {("Python", "required"), ("Docker", "required")}
+
+
+def test_lever_style_headings_classified():
+    for h, kind in [("What We Require", "requirements"), ("Requirements", "requirements"),
+                    ("Skills You'll Need to Bring", "requirements"), ("Nice to Haves", "preferred"),
+                    ("Preferred Qualifications", "preferred"), ("Core Responsibilities", "responsibilities"),
+                    ("Benefits", "other"), ("Life at Acme", "other")]:
+        assert textproc.classify_heading(h) == kind, h
+    _, ev = run("<h3>What We Require</h3><ul><li>Kubernetes</li></ul>", html=True)
+    assert levels(ev) == {("Kubernetes", "required")}

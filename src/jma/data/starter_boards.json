@@ -1,14 +1,96 @@
 {
   "verified_on": "2026-12-12",
-  "note": "Greenhouse boards that returned HTTP 200 with a jobs list on the verification date. None is a Gulf employer; regional coverage is not claimed.",
+  "note": "Boards that returned HTTP 200 with postings on the verification date. hq_country is best-effort and unverified. None is a Gulf-headquartered employer; regional coverage is not claimed.",
   "boards": [
-    {"provider": "greenhouse", "site": "canonical", "employer": "Canonical", "hq_country": "GB"},
-    {"provider": "greenhouse", "site": "anthropic", "employer": "Anthropic", "hq_country": "US"},
-    {"provider": "greenhouse", "site": "stripe", "employer": "Stripe", "hq_country": "US"},
-    {"provider": "greenhouse", "site": "databricks", "employer": "Databricks", "hq_country": "US"},
-    {"provider": "greenhouse", "site": "cloudflare", "employer": "Cloudflare", "hq_country": "US"},
-    {"provider": "greenhouse", "site": "scaleai", "employer": "Scale AI", "hq_country": "US"},
-    {"provider": "greenhouse", "site": "elastic", "employer": "Elastic", "hq_country": "NL"},
-    {"provider": "greenhouse", "site": "gitlab", "employer": "GitLab", "hq_country": "US"}
+    {
+      "provider": "greenhouse",
+      "site": "canonical",
+      "employer": "Canonical",
+      "hq_country": "GB"
+    },
+    {
+      "provider": "greenhouse",
+      "site": "anthropic",
+      "employer": "Anthropic",
+      "hq_country": "US"
+    },
+    {
+      "provider": "greenhouse",
+      "site": "stripe",
+      "employer": "Stripe",
+      "hq_country": "US"
+    },
+    {
+      "provider": "greenhouse",
+      "site": "databricks",
+      "employer": "Databricks",
+      "hq_country": "US"
+    },
+    {
+      "provider": "greenhouse",
+      "site": "cloudflare",
+      "employer": "Cloudflare",
+      "hq_country": "US"
+    },
+    {
+      "provider": "greenhouse",
+      "site": "scaleai",
+      "employer": "Scale AI",
+      "hq_country": "US"
+    },
+    {
+      "provider": "greenhouse",
+      "site": "elastic",
+      "employer": "Elastic",
+      "hq_country": "NL"
+    },
+    {
+      "provider": "greenhouse",
+      "site": "gitlab",
+      "employer": "GitLab",
+      "hq_country": "US"
+    },
+    {
+      "provider": "lever",
+      "site": "palantir",
+      "employer": "Palantir",
+      "hq_country": "US"
+    },
+    {
+      "provider": "ashby",
+      "site": "openai",
+      "employer": "OpenAI",
+      "hq_country": "US"
+    },
+    {
+      "provider": "ashby",
+      "site": "linear",
+      "employer": "Linear",
+      "hq_country": "US"
+    },
+    {
+      "provider": "ashby",
+      "site": "cohere",
+      "employer": "Cohere",
+      "hq_country": "CA"
+    },
+    {
+      "provider": "ashby",
+      "site": "perplexity",
+      "employer": "Perplexity",
+      "hq_country": "US"
+    },
+    {
+      "provider": "ashby",
+      "site": "ramp",
+      "employer": "Ramp",
+      "hq_country": "US"
+    },
+    {
+      "provider": "ashby",
+      "site": "notion",
+      "employer": "Notion",
+      "hq_country": "US"
+    }
   ]
 }

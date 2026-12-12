@@ -16,6 +16,18 @@ class BoardIn(BaseModel):
     employer: str | None = Field(default=None, max_length=120)
 
 
+class TestIn(BaseModel):
+    url: str = Field(min_length=1, max_length=500)
+
+
+class MergeDecisionIn(BaseModel):
+    action: str = Field(max_length=20)
+
+
+class SplitIn(BaseModel):
+    source_posting_id: int = Field(ge=0, le=2**62)
+
+
 class RefreshIn(BaseModel):
     board_ids: list[int] | None = Field(default=None, max_length=200)
 
@@ -52,6 +64,24 @@ def make_router(settings: Settings, deps: services.Deps) -> APIRouter:
     @r.post("/boards", status_code=201)
     def add_board(body: BoardIn, c: Conn) -> dict[str, Any]:
         return services.add_board(c, body.url, body.employer, deps.now())
+
+    @r.post("/boards/test")
+    def test_board(body: TestIn) -> dict[str, Any]:
+        return services.test_connection(body.url, deps)
+
+    @r.get("/merge-candidates")
+    def merge_candidates(c: Conn) -> dict[str, Any]:
+        return {"items": services.list_merge_candidates(c)}
+
+    @r.post("/merge-candidates/{cand_id}")
+    def merge_decision(cand_id: Annotated[int, Path(ge=0, le=2**62)], body: MergeDecisionIn,
+                       c: Conn) -> dict[str, Any]:
+        return services.decide_merge(c, cand_id, body.action, deps.now())
+
+    @r.post("/jobs/{job_id}/split")
+    def split(job_id: Annotated[int, Path(ge=0, le=2**62)], body: SplitIn,
+              c: Conn) -> dict[str, Any]:
+        return services.split_source(c, job_id, body.source_posting_id, deps.now())
 
     @r.post("/refresh", status_code=202)
     def refresh(body: RefreshIn, c: Conn,

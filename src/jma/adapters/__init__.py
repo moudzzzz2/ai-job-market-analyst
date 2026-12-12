@@ -15,6 +15,8 @@ TOTAL_DEADLINE = 60.0  # wall-clock cap across reads and retries
 MAX_POSTINGS = 5000
 MAX_CONTENT = 200_000
 MAX_FIELD = 300
+TOTAL_FETCH_BUDGET = 300.0  # seconds across all pages of one board read
+ID_PARAMS = {"gh_jid", "jid", "job_id", "jobid", "id", "req", "reqid", "requisition"}
 RETRY_AFTER_CAP = 60.0
 MAX_ATTEMPTS = 3
 
@@ -108,8 +110,8 @@ _GH_HOSTS = {"boards.greenhouse.io", "job-boards.greenhouse.io", "job-boards.eu.
              "boards-api.greenhouse.io"}
 
 
-def parse_board_url(url: str) -> tuple[str, str]:
-    """Public careers/board URL -> (provider, site). Raises ValueError with a user message."""
+def parse_board_url(url: str) -> tuple[str, str, str]:
+    """Public careers/board URL -> (provider, site, region). Raises ValueError (user message)."""
     u = urlparse(url.strip())
     if u.scheme != "https" or not u.hostname:
         raise ValueError("Paste a public https careers-board link")
@@ -117,6 +119,7 @@ def parse_board_url(url: str) -> tuple[str, str]:
     parts = [p for p in u.path.split("/") if p]
     site: str | None = None
     provider: str | None = None
+    region = "global"
     if host in _GH_HOSTS:
         provider = "greenhouse"
         if host == "boards-api.greenhouse.io":
@@ -125,6 +128,7 @@ def parse_board_url(url: str) -> tuple[str, str]:
             site = parts[0] if parts else None
     elif host in ("jobs.lever.co", "jobs.eu.lever.co"):
         provider, site = "lever", parts[0] if parts else None
+        region = "eu" if host == "jobs.eu.lever.co" else "global"
     elif host == "jobs.ashbyhq.com":
         provider, site = "ashby", parts[0] if parts else None
     if provider is None:
@@ -132,18 +136,31 @@ def parse_board_url(url: str) -> tuple[str, str]:
                          "use manual import for other careers sites")
     if not site or not SITE_RE.match(site):
         raise ValueError("Could not find the board name in that link")
-    return provider, site.lower()
+    return provider, site.lower(), region
 
 
-def clean_url(u: object, allowed_suffixes: tuple[str, ...]) -> str:
-    """Keep an employer URL only if https on a provider host; otherwise store nothing."""
+def clean_url(u: object, _allowed: tuple[str, ...] = ()) -> str:
+    """Keep the employer's original link only if it is a plain https URL; else store nothing.
+    Employer-hosted careers pages are legitimate, so the host is not restricted; rendering
+    adds rel=noopener and the CSP blocks script schemes."""
     if not isinstance(u, str) or len(u) > 500:
         return ""
     p = urlparse(u)
-    host = (p.hostname or "").lower()
-    ok = p.scheme == "https" and any(host == s or host.endswith("." + s) for s in allowed_suffixes)
-    return u if ok else ""
+    return u if p.scheme == "https" and p.hostname and not p.username and not p.password else ""
 
 
 def clip(v: object, n: int = MAX_FIELD) -> str:
     return v[:n] if isinstance(v, str) else ""
+
+
+def canonical_url(u: str | None) -> str | None:
+    """Stable form for matching the same posting across sources: https, lowercase host,
+    no query/fragment/trailing slash."""
+    if not u:
+        return None
+    p = urlparse(u.strip())
+    if not p.hostname:
+        return None
+    # Employer-hosted pages often identify the job only by a query id (e.g. ?gh_jid=123).
+    keep = sorted(q for q in p.query.split("&") if q.split("=")[0].lower() in ID_PARAMS)
+    return f"https://{p.hostname.lower()}{p.path.rstrip('/')}" + (f"?{'&'.join(keep)}" if keep else "")

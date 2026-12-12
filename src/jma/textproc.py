@@ -88,7 +88,8 @@ class _Parser(HTMLParser):
 
 _HEAD_PREFERRED = re.compile(r"nice to have|preferred|bonus|desirable|good to have|\bplus\b", re.IGNORECASE)
 _HEAD_REQ = re.compile(
-    r"requirement|qualification|looking for|you.?ll bring|who you are|must have|you have|"
+    r"\brequire|qualification|looking for|you.?ll bring|who you are|must have|you have|"
+    r"what you.?ll need|need to have|skills you.?ll need|"
     r"about you|skills|experience|what you bring", re.IGNORECASE)
 _HEAD_RESP = re.compile(
     r"responsibilit|what you.?ll do|what you will do|the role|your role|day.to.day|"

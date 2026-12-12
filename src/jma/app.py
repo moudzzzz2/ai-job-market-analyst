@@ -73,6 +73,8 @@ def create_app(settings: Settings | None = None, deps: services.Deps | None = No
     db.migrate(conn, settings.db_path, settings.backup_dir)
     startup_integrity = db.integrity_ok(conn)  # O(db size): once at startup, not per /ready
     services.seed_starter_boards(conn, deps.now())
+    services.backfill_canonical_urls(conn)
+    services.reextract_stale(conn)  # no-op unless the extractor version changed
     conn.close()  # request handlers and the worker open their own connections
     worker = Worker(settings.db_path, settings.worker_poll_seconds, deps)
 

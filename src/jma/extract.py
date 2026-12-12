@@ -14,7 +14,7 @@ from importlib import resources
 
 from .textproc import Section
 
-EXTRACTOR_VERSION = "alias-v1"
+EXTRACTOR_VERSION = "alias-v2"  # v2: "require" headings; bump on any rule/dictionary change
 NEEDS_CAPITAL = {"React", "Spark", "Rust", "Git"}
 LEVEL_RANK = {"required": 3, "preferred": 2, "mentioned": 1}
 

@@ -37,3 +37,6 @@ The OpenRouter key is read only from the `OPENROUTER_API_KEY` environment variab
 - **Extraction:** versioned alias dictionary (`src/jma/data/skills.v1.json`), word-boundary match, level per sentence (negated > preferred > required > section default > mentioned). Known ceilings: one negated sentence suppresses all skills in it; `Go`/`R`/`C` are not matched; `React`/`Spark`/`Rust`/`Git` need an initial capital. Precision is not yet measured.
 - **Per-request SQLite connections** (no shared transactions across threads). Launcher binds its socket once and hands it to uvicorn.
 - **Starter boards** are Greenhouse employers verified 2026-12-12; none is a Gulf employer.
+
+## Sources (slice 2)
+Greenhouse, Lever (global and EU hosts) and Ashby boards, plus manual import. Paste a careers link into Setup and use **Test connection** to preview a board without saving. The same posting seen on two sources merges only on a shared canonical URL or requisition; weaker matches appear under **Possible duplicates** for you to merge or dismiss, and a merged job can be split again.

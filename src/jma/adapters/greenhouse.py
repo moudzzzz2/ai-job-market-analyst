@@ -20,7 +20,8 @@ from . import (
 HOST = "https://boards-api.greenhouse.io"
 
 
-def fetch(client: httpx.Client, site: str, sleep: Callable[[float], None]) -> FetchResult:
+def fetch(client: httpx.Client, site: str, sleep: Callable[[float], None],
+          region: str = "global") -> FetchResult:
     if not SITE_RE.match(site):
         raise SourceError("malformed", "invalid board name")
     data = get_json(client, f"{HOST}/v1/boards/{site}/jobs?content=true", sleep)
@@ -49,14 +50,15 @@ def fetch(client: httpx.Client, site: str, sleep: Callable[[float], None]) -> Fe
         pub = j.get("first_published")
         postings.append(RawPosting(
             external_id=ext,
-            url=clean_url(j.get("absolute_url"), ("greenhouse.io",)),
+            url=clean_url(j.get("absolute_url")),
             title=clip(j["title"]),
             employer=clip(j.get("company_name")),
             locations=locs,
             content=clip(j.get("content"), MAX_CONTENT),
             is_html=True,
             published_at=pub if isinstance(pub, str) else None,
-            extra={"requisition_id": clip(j.get("requisition_id"), 64)},
+            extra={"requisition_id": clip(j.get("requisition_id"), 64)}
+            if j.get("requisition_id") else {},
         ))
     meta = data.get("meta")
     total = meta.get("total") if isinstance(meta, dict) else None
