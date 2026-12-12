@@ -19,7 +19,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from . import __version__, db, services
+from . import __version__, analytics, db, labels, services
 from .config import Settings
 from .routes import make_router
 from .worker import Worker
@@ -74,6 +74,7 @@ def create_app(settings: Settings | None = None, deps: services.Deps | None = No
     startup_integrity = db.integrity_ok(conn)  # O(db size): once at startup, not per /ready
     services.seed_starter_boards(conn, deps.now())
     services.backfill_canonical_urls(conn)
+    labels.derive_stale(conn)
     services.reextract_stale(conn)  # no-op unless the extractor version changed
     conn.close()  # request handlers and the worker open their own connections
     worker = Worker(settings.db_path, settings.worker_poll_seconds, deps)
@@ -129,6 +130,10 @@ def create_app(settings: Settings | None = None, deps: services.Deps | None = No
 
     @app.exception_handler(services.ServiceError)
     async def svc_err(request: Request, exc: services.ServiceError):  # type: ignore[no-untyped-def]
+        return JSONResponse(error_body(request, exc.code, exc.message), status_code=exc.status)
+
+    @app.exception_handler(analytics.AnalyticsError)
+    async def ana_err(request: Request, exc: analytics.AnalyticsError):  # type: ignore[no-untyped-def]
         return JSONResponse(error_body(request, exc.code, exc.message), status_code=exc.status)
 
     @app.exception_handler(RequestValidationError)

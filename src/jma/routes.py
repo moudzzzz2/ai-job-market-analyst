@@ -3,11 +3,11 @@
 from collections.abc import Iterator
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Depends, Header, Path, Query
+from fastapi import APIRouter, Depends, Header, Path, Query, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
-from . import db, services
+from . import analytics, db, geo, labels, services
 from .config import Settings
 
 
@@ -26,6 +26,13 @@ class MergeDecisionIn(BaseModel):
 
 class SplitIn(BaseModel):
     source_posting_id: int = Field(ge=0, le=2**62)
+
+
+class OverrideIn(BaseModel):
+    """Only the fields sent are changed; null clears a correction."""
+    role_family: str | None = Field(default=None, max_length=40)
+    seniority: str | None = Field(default=None, max_length=40)
+    countries: list[str] | None = Field(default=None, max_length=20)
 
 
 class RefreshIn(BaseModel):
@@ -105,15 +112,83 @@ def make_router(settings: Settings, deps: services.Deps) -> APIRouter:
         return JSONResponse(out, status_code=201 if out["created"] else 200)
 
     @r.get("/jobs")
-    def jobs(c: Conn, cursor: Annotated[int | None, Query(ge=0, le=2**62)] = None,
+    def jobs(request: Request, c: Conn, cursor: Annotated[int | None, Query(ge=0, le=2**62)] = None,
              limit: Annotated[int, Query(ge=1, le=100)] = 25,
              q: Annotated[str | None, Query(max_length=200)] = None,
              board_id: Annotated[int | None, Query(ge=0, le=2**62)] = None,
              skill: Annotated[str | None, Query(max_length=100)] = None) -> dict[str, Any]:
-        return services.list_jobs(c, cursor, limit, q, board_id, skill)
+        f = analytics.parse_filters(request.query_params)
+        ids = None
+        if f.active_dims() or f.snapshot_id is not None:
+            ids = [x["job_id"] for x in analytics.cohort_rows(c, f)]
+        return services.list_jobs(c, cursor, limit, q, board_id, skill, ids)
 
     @r.get("/jobs/{job_id}")
     def job(job_id: Annotated[int, Path(ge=0, le=2**62)], c: Conn) -> dict[str, Any]:
-        return services.get_job(c, job_id)
+        out = services.get_job(c, job_id)
+        out["labels"] = analytics.effective_labels(c, job_id, out["version_id"])
+        return out
+
+    @r.get("/jobs/{job_id}/versions/{version_id}")
+    def job_version(job_id: Annotated[int, Path(ge=0, le=2**62)],
+                    version_id: Annotated[int, Path(ge=0, le=2**62)], c: Conn) -> dict[str, Any]:
+        return analytics.get_job_version(c, job_id, version_id)
+
+    @r.patch("/jobs/{job_id}/overrides")
+    def overrides(job_id: Annotated[int, Path(ge=0, le=2**62)], body: OverrideIn, c: Conn) -> dict[str, Any]:
+        analytics.set_overrides(c, job_id, {f: getattr(body, f) for f in body.model_fields_set},
+                                deps.now())
+        out = services.get_job(c, job_id)
+        return analytics.effective_labels(c, job_id, out["version_id"])
+
+    @r.get("/geo")
+    def geo_presets() -> dict[str, Any]:
+        return {"version": geo.version(), "presets": geo.presets(),
+                "role_taxonomy": {"version": labels.version(), "families": labels.families(),
+                                  "seniority": labels.seniorities()}}
+
+    @r.get("/coverage")
+    def coverage(request: Request, c: Conn) -> dict[str, Any]:
+        return analytics.coverage(c, analytics.parse_filters(request.query_params), deps.now())
+
+    @r.get("/skills")
+    def skills(request: Request, c: Conn, level: Annotated[str, Query(max_length=20)] = "any",
+               limit: Annotated[int, Query(ge=1, le=100)] = 25) -> dict[str, Any]:
+        return analytics.rank_skills(c, analytics.parse_filters(request.query_params), deps.now(),
+                                     level, limit)
+
+    @r.get("/skills/jobs")
+    def skill_jobs(request: Request, c: Conn, skill: Annotated[str, Query(min_length=1, max_length=100)],
+                   level: Annotated[str, Query(max_length=20)] = "any",
+                   limit: Annotated[int, Query(ge=1, le=100)] = 50,
+                   offset: Annotated[int, Query(ge=0, le=100000)] = 0) -> dict[str, Any]:
+        f = analytics.parse_filters(request.query_params)
+        return {"items": analytics.skill_jobs(c, f, skill, level, limit, offset)}
+
+    @r.get("/compare")
+    def compare(request: Request, c: Conn) -> dict[str, Any]:
+        q = request.query_params
+        return analytics.compare_markets(c, analytics.parse_filters(q, "a_"),
+                                         analytics.parse_filters(q, "b_"), deps.now())
+
+    @r.get("/evidence")
+    def evidence(request: Request, c: Conn, terms: Annotated[str, Query(min_length=1, max_length=400)],
+                 limit: Annotated[int, Query(ge=1, le=50)] = 10) -> dict[str, Any]:
+        return analytics.find_evidence(c, [t for t in terms.split(",") if t.strip()],
+                                       analytics.parse_filters(request.query_params), limit)
+
+    @r.get("/snapshots")
+    def snapshots(c: Conn) -> dict[str, Any]:
+        return {"items": analytics.list_snapshots(c)}
+
+    @r.post("/snapshots", status_code=201)
+    def snapshot_create(c: Conn) -> dict[str, Any]:
+        return analytics.ensure_snapshot(c, deps.now(), "manual")
+
+    @r.get("/trends")
+    def trends(request: Request, c: Conn, a: Annotated[int, Query(ge=1, le=2**62)],
+               b: Annotated[int, Query(ge=1, le=2**62)]) -> dict[str, Any]:
+        return analytics.compare_snapshots(c, a, b, analytics.parse_filters(request.query_params),
+                                           deps.now())
 
     return r

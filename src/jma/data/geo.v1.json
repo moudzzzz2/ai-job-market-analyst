@@ -1,0 +1,620 @@
+{
+ "version": "geo-v2",
+ "presets": {
+  "US": {
+   "label": "United States",
+   "countries": [
+    "US"
+   ]
+  },
+  "EU": {
+   "label": "European Union (27)",
+   "countries": [
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IE",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE"
+   ]
+  },
+  "GCC": {
+   "label": "Gulf Cooperation Council",
+   "countries": [
+    "AE",
+    "SA",
+    "QA",
+    "KW",
+    "BH",
+    "OM"
+   ]
+  },
+  "MIDDLE_EAST": {
+   "label": "Middle East",
+   "countries": [
+    "AE",
+    "SA",
+    "QA",
+    "KW",
+    "BH",
+    "OM",
+    "IL",
+    "JO",
+    "LB",
+    "IQ",
+    "IR",
+    "SY",
+    "YE",
+    "TR",
+    "EG"
+   ]
+  }
+ },
+ "countries": {
+  "AE": [
+   "united arab emirates",
+   "uae",
+   "emirates"
+  ],
+  "SA": [
+   "saudi arabia",
+   "ksa",
+   "kingdom of saudi arabia"
+  ],
+  "QA": [
+   "qatar"
+  ],
+  "KW": [
+   "kuwait"
+  ],
+  "BH": [
+   "bahrain"
+  ],
+  "OM": [
+   "oman"
+  ],
+  "IL": [
+   "israel"
+  ],
+  "JO": [
+   "jordan"
+  ],
+  "LB": [
+   "lebanon"
+  ],
+  "IQ": [
+   "iraq"
+  ],
+  "IR": [
+   "iran"
+  ],
+  "SY": [
+   "syria"
+  ],
+  "YE": [
+   "yemen"
+  ],
+  "TR": [
+   "turkey",
+   "türkiye",
+   "turkiye"
+  ],
+  "EG": [
+   "egypt"
+  ],
+  "US": [
+   "united states",
+   "united states of america",
+   "usa",
+   "u.s.",
+   "u.s.a.",
+   "nyc",
+   "sf bay area",
+   "bay area"
+  ],
+  "GB": [
+   "united kingdom",
+   "great britain",
+   "england",
+   "scotland",
+   "wales",
+   "northern ireland"
+  ],
+  "CA": [
+   "canada",
+   "can"
+  ],
+  "MX": [
+   "mexico",
+   "cdmx"
+  ],
+  "BR": [
+   "brazil"
+  ],
+  "AR": [
+   "argentina"
+  ],
+  "CL": [
+   "chile"
+  ],
+  "CO": [
+   "colombia"
+  ],
+  "AT": [
+   "austria"
+  ],
+  "BE": [
+   "belgium"
+  ],
+  "BG": [
+   "bulgaria"
+  ],
+  "HR": [
+   "croatia"
+  ],
+  "CY": [
+   "cyprus"
+  ],
+  "CZ": [
+   "czech republic",
+   "czechia"
+  ],
+  "DK": [
+   "denmark"
+  ],
+  "EE": [
+   "estonia"
+  ],
+  "FI": [
+   "finland"
+  ],
+  "FR": [
+   "france"
+  ],
+  "DE": [
+   "germany",
+   "deutschland"
+  ],
+  "GR": [
+   "greece"
+  ],
+  "HU": [
+   "hungary"
+  ],
+  "IE": [
+   "ireland"
+  ],
+  "IT": [
+   "italy"
+  ],
+  "LV": [
+   "latvia"
+  ],
+  "LT": [
+   "lithuania"
+  ],
+  "LU": [
+   "luxembourg"
+  ],
+  "MT": [
+   "malta"
+  ],
+  "NL": [
+   "netherlands",
+   "the netherlands",
+   "holland"
+  ],
+  "PL": [
+   "poland"
+  ],
+  "PT": [
+   "portugal"
+  ],
+  "RO": [
+   "romania"
+  ],
+  "SK": [
+   "slovakia"
+  ],
+  "SI": [
+   "slovenia"
+  ],
+  "ES": [
+   "spain"
+  ],
+  "SE": [
+   "sweden"
+  ],
+  "CH": [
+   "switzerland"
+  ],
+  "NO": [
+   "norway"
+  ],
+  "UA": [
+   "ukraine"
+  ],
+  "RS": [
+   "serbia"
+  ],
+  "IN": [
+   "india"
+  ],
+  "PK": [
+   "pakistan"
+  ],
+  "BD": [
+   "bangladesh"
+  ],
+  "LK": [
+   "sri lanka"
+  ],
+  "SG": [
+   "singapore"
+  ],
+  "MY": [
+   "malaysia"
+  ],
+  "ID": [
+   "indonesia"
+  ],
+  "TH": [
+   "thailand"
+  ],
+  "VN": [
+   "vietnam"
+  ],
+  "PH": [
+   "philippines"
+  ],
+  "JP": [
+   "japan"
+  ],
+  "KR": [
+   "south korea",
+   "korea"
+  ],
+  "CN": [
+   "china"
+  ],
+  "HK": [
+   "hong kong"
+  ],
+  "TW": [
+   "taiwan"
+  ],
+  "AU": [
+   "australia"
+  ],
+  "NZ": [
+   "new zealand"
+  ],
+  "ZA": [
+   "south africa"
+  ],
+  "NG": [
+   "nigeria"
+  ],
+  "KE": [
+   "kenya"
+  ],
+  "MA": [
+   "morocco"
+  ],
+  "TN": [
+   "tunisia"
+  ],
+  "GH": [
+   "ghana"
+  ],
+  "CR": [
+   "costa rica"
+  ]
+ },
+ "cities": {
+  "AE": [
+   "dubai",
+   "abu dhabi",
+   "sharjah"
+  ],
+  "SA": [
+   "riyadh",
+   "jeddah",
+   "dammam"
+  ],
+  "QA": [
+   "doha"
+  ],
+  "KW": [
+   "kuwait city"
+  ],
+  "BH": [
+   "manama"
+  ],
+  "OM": [
+   "muscat"
+  ],
+  "IL": [
+   "tel aviv"
+  ],
+  "EG": [
+   "cairo"
+  ],
+  "TR": [
+   "istanbul"
+  ],
+  "GB": [
+   "london",
+   "manchester",
+   "edinburgh",
+   "cambridge, uk"
+  ],
+  "US": [
+   "new york",
+   "san francisco",
+   "seattle",
+   "austin",
+   "boston",
+   "chicago",
+   "los angeles",
+   "palo alto",
+   "mountain view",
+   "menlo park",
+   "san jose",
+   "sunnyvale",
+   "redwood city",
+   "washington, dc",
+   "denver",
+   "atlanta",
+   "brooklyn",
+   "san mateo",
+   "santa clara",
+   "cupertino",
+   "portland",
+   "pittsburgh",
+   "miami",
+   "dallas",
+   "houston",
+   "philadelphia",
+   "nyc",
+   "sf",
+   "bellevue",
+   "redmond",
+   "kirkland",
+   "washington, d.c.",
+   "washington d.c.",
+   "washington dc",
+   "washington, dc",
+   "phoenix",
+   "san antonio",
+   "san diego",
+   "nashville",
+   "buffalo",
+   "raleigh",
+   "salt lake city",
+   "minneapolis",
+   "detroit",
+   "san carlos",
+   "oakland"
+  ],
+  "CA": [
+   "toronto",
+   "vancouver",
+   "montreal",
+   "ottawa",
+   "waterloo",
+   "calgary",
+   "ontario",
+   "alberta",
+   "british columbia",
+   "quebec"
+  ],
+  "DE": [
+   "berlin",
+   "munich",
+   "hamburg",
+   "frankfurt"
+  ],
+  "FR": [
+   "paris"
+  ],
+  "NL": [
+   "amsterdam",
+   "rotterdam"
+  ],
+  "IE": [
+   "dublin"
+  ],
+  "ES": [
+   "madrid",
+   "barcelona"
+  ],
+  "IT": [
+   "milan",
+   "rome"
+  ],
+  "SE": [
+   "stockholm"
+  ],
+  "DK": [
+   "copenhagen"
+  ],
+  "CH": [
+   "zurich",
+   "geneva"
+  ],
+  "PL": [
+   "warsaw",
+   "krakow"
+  ],
+  "PT": [
+   "lisbon",
+   "porto"
+  ],
+  "IN": [
+   "bangalore",
+   "bengaluru",
+   "hyderabad",
+   "mumbai",
+   "delhi",
+   "new delhi",
+   "pune",
+   "gurgaon",
+   "gurugram",
+   "chennai"
+  ],
+  "SG": [],
+  "JP": [
+   "tokyo"
+  ],
+  "KR": [
+   "seoul"
+  ],
+  "AU": [
+   "sydney",
+   "melbourne"
+  ],
+  "BR": [
+   "sao paulo",
+   "são paulo"
+  ],
+  "MX": [
+   "mexico city"
+  ],
+  "ZA": [
+   "cape town",
+   "johannesburg"
+  ],
+  "NG": [
+   "lagos"
+  ],
+  "KE": [
+   "nairobi"
+  ],
+  "RO": [
+   "bucharest"
+  ],
+  "RS": [
+   "belgrade"
+  ],
+  "BE": [
+   "brussels"
+  ],
+  "AT": [
+   "vienna"
+  ],
+  "CZ": [
+   "prague"
+  ],
+  "HU": [
+   "budapest"
+  ],
+  "GR": [
+   "athens"
+  ],
+  "FI": [
+   "helsinki"
+  ],
+  "NO": [
+   "oslo"
+  ],
+  "CN": [
+   "beijing",
+   "shanghai",
+   "shenzhen"
+  ],
+  "HK": [],
+  "TW": [
+   "taipei"
+  ]
+ },
+ "us_states": {
+  "AL": "alabama",
+  "AK": "alaska",
+  "AZ": "arizona",
+  "AR": "arkansas",
+  "CA": "california",
+  "CO": "colorado",
+  "CT": "connecticut",
+  "DE": "delaware",
+  "FL": "florida",
+  "HI": "hawaii",
+  "ID": "idaho",
+  "IL": "illinois",
+  "IN": "indiana",
+  "IA": "iowa",
+  "KS": "kansas",
+  "KY": "kentucky",
+  "LA": "louisiana",
+  "ME": "maine",
+  "MD": "maryland",
+  "MA": "massachusetts",
+  "MI": "michigan",
+  "MN": "minnesota",
+  "MS": "mississippi",
+  "MO": "missouri",
+  "MT": "montana",
+  "NE": "nebraska",
+  "NV": "nevada",
+  "NH": "new hampshire",
+  "NJ": "new jersey",
+  "NM": "new mexico",
+  "NC": "north carolina",
+  "ND": "north dakota",
+  "OH": "ohio",
+  "OK": "oklahoma",
+  "OR": "oregon",
+  "PA": "pennsylvania",
+  "RI": "rhode island",
+  "SC": "south carolina",
+  "SD": "south dakota",
+  "TN": "tennessee",
+  "TX": "texas",
+  "UT": "utah",
+  "VT": "vermont",
+  "VA": "virginia",
+  "WV": "west virginia",
+  "WI": "wisconsin",
+  "WY": "wyoming"
+ },
+ "regions": [
+  "emea",
+  "apac",
+  "latam",
+  "europe",
+  "north america",
+  "asia",
+  "middle east",
+  "mena",
+  "gcc",
+  "americas",
+  "africa",
+  "oceania",
+  "south america",
+  "amer",
+  "apj",
+  "apjc",
+  "asia pacific"
+ ]
+}

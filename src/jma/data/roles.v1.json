@@ -1,0 +1,93 @@
+{
+ "version": "roles-v1",
+ "families": [
+  "ai_ml_engineer",
+  "ai_research",
+  "data_scientist",
+  "data_analyst",
+  "data_engineer",
+  "software_engineer",
+  "devops_sre",
+  "security_engineer",
+  "product_manager",
+  "design",
+  "other"
+ ],
+ "rules": [
+  [
+   "ai_research",
+   "\\b(?:research scientist|research engineer|research fellow|ai researcher|member of technical staff.*research)\\b"
+  ],
+  [
+   "ai_ml_engineer",
+   "\\b(?:machine learning|ml|ai|a\\.i\\.|llm|genai|generative|deep learning|nlp|computer vision|applied scientist|mlops|ai/ml|ml/ai|artificial intelligence|prompt)\\b.*\\b(?:engineer|developer|scientist|architect|specialist)\\b|\\b(?:ai|ml|machine learning) (?:engineer|developer)\\b|\\bapplied (?:ai|ml)\\b|\\bforward deployed (?:ai )?engineer\\b"
+  ],
+  [
+   "data_scientist",
+   "\\bdata scien\\w+\\b"
+  ],
+  [
+   "data_analyst",
+   "\\b(?:data|business|analytics|bi) analyst\\b|\\banalytics engineer\\b"
+  ],
+  [
+   "data_engineer",
+   "\\bdata (?:engineer|platform|infrastructure)\\b|\\betl\\b"
+  ],
+  [
+   "devops_sre",
+   "\\b(?:devops|sre|site reliability|platform engineer|infrastructure engineer|cloud engineer|systems engineer)\\b"
+  ],
+  [
+   "security_engineer",
+   "\\b(?:security|appsec|cybersecurity|infosec)\\b.*\\b(?:engineer|analyst|architect)\\b"
+  ],
+  [
+   "product_manager",
+   "\\b(?:product manager|product owner|program manager|technical program)\\b"
+  ],
+  [
+   "design",
+   "\\b(?:designer|ux|ui design|product design)\\b"
+  ],
+  [
+   "software_engineer",
+   "\\b(?:software|backend|back-end|frontend|front-end|full[- ]?stack|web|mobile|ios|android|swe|developer|engineer|engineering manager)\\b"
+  ]
+ ],
+ "seniority": [
+  "intern",
+  "junior",
+  "mid",
+  "senior",
+  "staff_principal",
+  "lead_manager",
+  "unspecified"
+ ],
+ "seniority_rules": [
+  [
+   "intern",
+   "\\b(?:intern|internship|working student|werkstudent|co-?op)\\b"
+  ],
+  [
+   "lead_manager",
+   "\\b(?:head of|director|vp|vice president|manager|chief|lead)\\b"
+  ],
+  [
+   "staff_principal",
+   "\\b(?:staff|principal|distinguished|fellow)\\b"
+  ],
+  [
+   "senior",
+   "\\b(?:senior|sr\\.?|iii|iv)\\b"
+  ],
+  [
+   "junior",
+   "\\b(?:junior|jr\\.?|associate|entry[- ]level|graduate|new grad|early career|apprentice)\\b"
+  ],
+  [
+   "mid",
+   "\\b(?:mid[- ]level|ii)\\b"
+  ]
+ ]
+}

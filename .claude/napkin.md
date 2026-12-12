@@ -12,3 +12,7 @@
 - Never merge on requisition id within one board: Stripe/Canonical reuse one id across many openings (found live, 1,298 false merges).
 - Probe real boards before trusting a dedup or cap rule; synthetic fixtures passed while live data failed.
 - Bump extract.EXTRACTOR_VERSION on any rule or dictionary change; startup re-derives stale versions.
+
+- A country filter mixes on-site and remote-eligible jobs: live UAE was 34 on-site vs 183 worldwide-remote. Always surface the split (coverage.remote_eligible_only_jobs).
+- Run a cohort once into a TEMP table; re-running the cohort SQL per tool call made ranking 30x slower.
+- Bump geo/roles data version on any dictionary change; startup re-derives stale versions.

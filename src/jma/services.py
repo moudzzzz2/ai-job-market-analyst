@@ -15,7 +15,7 @@ from typing import Any
 
 import httpx
 
-from . import adapters, extract, textproc
+from . import adapters, analytics, extract, labels, textproc
 from .adapters import FetchResult, RawPosting, SourceError, ashby, greenhouse, lever
 
 LEASE_SECONDS = 120
@@ -213,9 +213,11 @@ def process_task(conn: sqlite3.Connection, task: dict[str, Any], deps: Deps) -> 
             result = fetch(client, task["site"], deps.sleep, region=task.get("region", "global"))
     except SourceError as e:
         _fail_task(conn, task, f"{e.kind}: {e}", deps.now())
+        _snapshot_if_run_done(conn, task, deps)
         return
     except Exception as e:  # noqa: BLE001 hostile/odd payload must fail this task, never kill the worker
         _fail_task(conn, task, f"malformed: {type(e).__name__}", deps.now())
+        _snapshot_if_run_done(conn, task, deps)
         return
     try:
         publish_board(conn, task, result, deps.now())
@@ -223,6 +225,15 @@ def process_task(conn: sqlite3.Connection, task: dict[str, Any], deps: Deps) -> 
         return  # a newer attempt owns this task; drop the late commit
     except Exception as e:  # noqa: BLE001 publish rolled back; keep prior data, report, keep worker alive
         _fail_task(conn, task, f"publish failed: {type(e).__name__}", deps.now())
+    _snapshot_if_run_done(conn, task, deps)
+
+
+def _snapshot_if_run_done(conn: sqlite3.Connection, task: dict[str, Any], deps: Deps) -> None:
+    try:
+        analytics.snapshot_after_run(conn, task["task_id"], deps.now())
+    except Exception:
+        import logging
+        logging.getLogger("jma").exception("snapshot after run failed")
 
 
 def _fail_task(conn: sqlite3.Connection, task: dict[str, Any], error: str, now: str) -> None:
@@ -427,6 +438,7 @@ def _insert_version(conn: sqlite3.Connection, sp_id: int, version_no: int, p: Ra
                      (vid, skill_ids[e.skill], sec_ids[e.section_ordinal], e.level, e.match_start,
                       e.match_end, e.quote_start, e.quote_end, text[e.quote_start:e.quote_end],
                       extract.EXTRACTOR_VERSION))
+    labels.derive_version(conn, int(vid or 0))
 
 
 def _refresh_job_activity(conn: sqlite3.Connection, job_ids: set[int]) -> None:
@@ -501,9 +513,15 @@ def confirm_import(conn: sqlite3.Connection, d: dict[str, Any], now: str) -> dic
 # ---------------------------------------------------------------- read models
 
 def list_jobs(conn: sqlite3.Connection, cursor: int | None, limit: int, q: str | None,
-              board_id: int | None, skill: str | None = None) -> dict[str, Any]:
-    where: list[str] = ["j.active=1", "j.merged_into IS NULL"]
+              board_id: int | None, skill: str | None = None,
+              cohort_ids: list[int] | None = None) -> dict[str, Any]:
+    where: list[str] = []
     args: list[Any] = []
+    if cohort_ids is None:
+        where += ["j.active=1", "j.merged_into IS NULL"]
+    else:  # an analytics filter or pinned snapshot already decided membership
+        where.append("j.id IN (SELECT value FROM json_each(?))")
+        args.append(json.dumps(cohort_ids))
     if board_id is not None:
         where.append("EXISTS(SELECT 1 FROM source_postings sp WHERE sp.job_id=j.id AND sp.board_id=?)")
         args.append(board_id)
