@@ -1,0 +1,50 @@
+[
+ {
+  "q": "What should I study to get an AI/ML engineer job at these companies?",
+  "status": "partial",
+  "calls": 5,
+  "cost_micro": 4502,
+  "interp": 2,
+  "actions": 1,
+  "unusable": 1,
+  "unfinished": [
+   "evidence_researcher: the model's answer was unusable",
+   "An interpretation was withheld: reviewer verdict insufficient."
+  ],
+  "op": 18
+ },
+ {
+  "q": "Which skills matter most for backend roles, and what should I practise first?",
+  "status": "partial",
+  "calls": 4,
+  "cost_micro": 2931,
+  "interp": 0,
+  "actions": 0,
+  "unusable": 0,
+  "unfinished": [
+   "Wording label corrected for Stripe: posting says unspecified",
+   "Wording label corrected for Elastic: posting says unspecified",
+   "Wording label corrected for Perplexity: posting says unspecified",
+   "Wording label corrected for GitLab: posting says mentioned",
+   "Evidence gap: Passages are truncated and do not show the full required-skills lists, so the fact counts for SQL, JavaScript, TypeScript and AWS cannot be tied to specific bac"
+  ],
+  "op": 19
+ },
+ {
+  "q": "What should I learn for LLM application roles?",
+  "status": "partial",
+  "calls": 4,
+  "cost_micro": 3038,
+  "interp": 2,
+  "actions": 1,
+  "unusable": 0,
+  "unfinished": [
+   "Wording label corrected for Cohere: posting says mentioned",
+   "Wording label corrected for Scale AI: posting says mentioned",
+   "Wording label corrected for OpenAI: posting says mentioned",
+   "Wording label corrected for Databricks: posting says mentioned",
+   "Evidence gap: Fact F2 gives LLMs as required in 5.5% of postings, but the passage quotes do not directly state that share."
+  ],
+  "op": 20
+ }
+]

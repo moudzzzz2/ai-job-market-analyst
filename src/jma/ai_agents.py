@@ -69,9 +69,9 @@ class ResearchIn(_Model):
 
 
 class Claim(_Model):
-    text: str
+    text: str = Field(description="At most 30 words")
     passage_id: str
-    quote: str = Field(description="Verbatim substring of that passage's text")
+    quote: str = Field(description="Verbatim substring of that passage's text, at most 40 words")
     supports: Level
 
 
@@ -124,7 +124,7 @@ class ClaimVerdict(_Model):
     claim_id: str
     verdict: Verdict
     evidence_ids: list[str]
-    note: str
+    note: str = Field(description="At most 25 words")
 
 
 class ReviewOut(_Model):

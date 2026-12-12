@@ -26,7 +26,7 @@ from . import ai_ledger as ledger
 CATALOG_URL = "https://openrouter.ai/api/v1/models"
 CHAT_URL = "https://openrouter.ai/api/v1/chat/completions"
 MAX_INPUT_TOKENS = 20_000
-MAX_OUTPUT_TOKENS = 1_500
+MAX_OUTPUT_TOKENS = 3_000  # live: 23 of 41 calls hit the old 1,500 cap mid-JSON and failed validation
 CHARS_PER_TOKEN = 3  # conservative: real text is closer to 4, so estimates err high
 
 T = TypeVar("T", bound=BaseModel)

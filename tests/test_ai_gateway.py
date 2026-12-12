@@ -90,7 +90,7 @@ def test_budget_is_checked_before_dispatch_and_never_overspent(conn):
 
 
 def test_concurrent_questions_cannot_both_take_the_last_allowance(conn):
-    enable_ai(conn, limit_micro=14_000)  # one worst-case call (~12k) fits, two do not
+    enable_ai(conn, limit_micro=26_000)  # one worst-case call (~24k at the 3,000-token cap) fits, two do not
     p = ScriptedProvider({"Out": [reply({"answer": "x"}, cost=100)] * 4})
     results = []
     g = gw(conn, p)  # built once: the fixture connection is not shared across threads

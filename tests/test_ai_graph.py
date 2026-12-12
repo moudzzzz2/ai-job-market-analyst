@@ -233,14 +233,14 @@ def test_missing_key_degrades_without_touching_the_ledger(world):
 
 def test_budget_exhaustion_midway_returns_what_is_verified_and_never_overspends(world):
     big_market(world.conn)
-    ledger.update_settings(world.conn, ledger.get_settings(world.conn)["revision"], {"daily_limit_micro": 14_000}, NOW)
+    ledger.update_settings(world.conn, ledger.get_settings(world.conn)["revision"], {"daily_limit_micro": 26_000}, NOW)
     script(world)
     op = ask(world)  # fits the analyst's worst case only; the rest cannot be funded
     r = op["result"]
     assert world.prov.names() == ["AnalystOut"] and op["status"] == "partial"
     assert any("daily allowance" in u for u in r["unfinished"])
     day = ledger.balance(world.conn, "2026-12-12")
-    assert day["spent"] + day["held"] + day["unresolved"] <= 14_000
+    assert day["spent"] + day["held"] + day["unresolved"] <= 26_000
     assert r["measured_demand"] and r["employer_quotes"]
 
 
