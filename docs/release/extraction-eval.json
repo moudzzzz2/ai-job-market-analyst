@@ -1,0 +1,131 @@
+{
+  "jobs_scored": 32,
+  "jobs_unscored": [],
+  "labelled_positive_mentions": 142,
+  "extracted_positive_mentions": 142,
+  "tp": 133,
+  "fp": 9,
+  "fn": 9,
+  "precision": 0.937,
+  "recall": 0.937,
+  "target_precision": 0.9,
+  "precision_pass": true,
+  "level_confusion": {
+    "label=preferred extracted=mentioned": 1,
+    "label=preferred extracted=preferred": 15,
+    "label=preferred extracted=required": 6,
+    "label=required extracted=mentioned": 45,
+    "label=required extracted=preferred": 10,
+    "label=required extracted=required": 56
+  },
+  "errors": [
+    {
+      "job": "#1 Member of Technical Staff (AI Software E",
+      "skill": "Golang",
+      "kind": "missed",
+      "labelled_level": "preferred"
+    },
+    {
+      "job": "#2 Software Engineer, New Grad",
+      "skill": "Golang",
+      "kind": "missed",
+      "labelled_level": "required"
+    },
+    {
+      "job": "#4 Sr. Product Manager, Lakeflow",
+      "skill": "Machine learning",
+      "kind": "false_positive",
+      "extracted_level": "mentioned"
+    },
+    {
+      "job": "#5 Member of Technical Staff (Software Engi",
+      "skill": "Data pipelines",
+      "kind": "missed",
+      "labelled_level": "required"
+    },
+    {
+      "job": "#7 Cloud Engineering Manager",
+      "skill": "Golang",
+      "kind": "missed",
+      "labelled_level": "required"
+    },
+    {
+      "job": "#8 Senior Staff Software Engineer - IAM",
+      "skill": "Machine learning",
+      "kind": "false_positive",
+      "extracted_level": "mentioned"
+    },
+    {
+      "job": "#11 Mobile Product Designer",
+      "skill": "Agents",
+      "kind": "false_positive",
+      "extracted_level": "mentioned"
+    },
+    {
+      "job": "#12 Software Engineer, Data Infrastructure",
+      "skill": "Evaluation",
+      "kind": "false_positive",
+      "extracted_level": "mentioned"
+    },
+    {
+      "job": "#12 Software Engineer, Data Infrastructure",
+      "skill": "Golang",
+      "kind": "missed",
+      "labelled_level": "required"
+    },
+    {
+      "job": "#13 Software Engineer - Data Infrastructure ",
+      "skill": "Elasticsearch",
+      "kind": "false_positive",
+      "extracted_level": "required"
+    },
+    {
+      "job": "#13 Software Engineer - Data Infrastructure ",
+      "skill": "SQL",
+      "kind": "false_positive",
+      "extracted_level": "mentioned"
+    },
+    {
+      "job": "#15 Forward Deployed AI Engineer",
+      "skill": "Data pipelines",
+      "kind": "missed",
+      "labelled_level": "required"
+    },
+    {
+      "job": "#20 Security Engineer, Agent Security",
+      "skill": "Machine learning",
+      "kind": "false_positive",
+      "extracted_level": "preferred"
+    },
+    {
+      "job": "#20 Security Engineer, Agent Security",
+      "skill": "Golang",
+      "kind": "missed",
+      "labelled_level": "required"
+    },
+    {
+      "job": "#21 Threat Research Engineer",
+      "skill": "Golang",
+      "kind": "missed",
+      "labelled_level": "required"
+    },
+    {
+      "job": "#28 Analytics Engineer, HR Analytics",
+      "skill": "Elasticsearch",
+      "kind": "false_positive",
+      "extracted_level": "mentioned"
+    },
+    {
+      "job": "#30 Internship - Search Backend Infra Engine",
+      "skill": "Docker",
+      "kind": "false_positive",
+      "extracted_level": "mentioned"
+    },
+    {
+      "job": "#30 Internship - Search Backend Infra Engine",
+      "skill": "Golang",
+      "kind": "missed",
+      "labelled_level": "required"
+    }
+  ]
+}

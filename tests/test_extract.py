@@ -62,3 +62,23 @@ def test_lever_style_headings_classified():
         assert textproc.classify_heading(h) == kind, h
     _, ev = run("<h3>What We Require</h3><ul><li>Kubernetes</li></ul>", html=True)
     assert levels(ev) == {("Kubernetes", "required")}
+
+
+def test_soft_negation_is_preferred_not_negated():
+    for sent in ("Helpful, but not required: Terraform.", "Terraform is a plus, not a requirement.",
+                 "Terraform experience is preferred but not strictly required."):
+        _, ev = run(sent)
+        assert levels(ev) == {("Terraform", "preferred")}, sent
+    _, ev = run("Prior Terraform experience is not required.")  # a real negation stays negated
+    assert levels(ev) == {("Terraform", "negated")}
+
+
+def test_beyond_basic_skill_is_not_a_mention():
+    _, ev = run("Experience with AI agents beyond basic prompt engineering.")
+    assert {e.skill for e in ev} == {"Agents"}
+
+
+def test_company_sections_are_skipped_role_sections_are_not():
+    raw = "About Acme:\nWe sell analytics and agents to many firms.\n\nAbout the role:\nYou will build agents in Python."
+    _, ev = run(raw)
+    assert {e.skill for e in ev} == {"Agents", "Python"} and len(ev) == 2

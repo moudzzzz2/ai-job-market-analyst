@@ -1,0 +1,235 @@
+{
+  "date": "2026-12-12T20:54:21+00:00",
+  "passed": 38,
+  "failed": 0,
+  "checks": [
+    {
+      "check": "empty: job explorer says so",
+      "pass": true,
+      "label": "live",
+      "detail": ""
+    },
+    {
+      "check": "empty: study list says so",
+      "pass": true,
+      "label": "live",
+      "detail": ""
+    },
+    {
+      "check": "empty: market says so",
+      "pass": true,
+      "label": "live",
+      "detail": ""
+    },
+    {
+      "check": "no-key: settings mentions the missing key",
+      "pass": true,
+      "label": "live",
+      "detail": "settings\nai and spending\n\npaid model calls are off. collecting, searching, counting and your study list never use a mode"
+    },
+    {
+      "check": "desktop: / shows its heading",
+      "pass": true,
+      "label": "live",
+      "detail": ""
+    },
+    {
+      "check": "desktop: / has no sideways scroll",
+      "pass": true,
+      "label": "live",
+      "detail": "[1280, 1280]"
+    },
+    {
+      "check": "desktop: /market shows its heading",
+      "pass": true,
+      "label": "live",
+      "detail": ""
+    },
+    {
+      "check": "desktop: /market has no sideways scroll",
+      "pass": true,
+      "label": "live",
+      "detail": "[1280, 1280]"
+    },
+    {
+      "check": "desktop: /jobs shows its heading",
+      "pass": true,
+      "label": "live",
+      "detail": ""
+    },
+    {
+      "check": "desktop: /jobs has no sideways scroll",
+      "pass": true,
+      "label": "live",
+      "detail": "[1280, 1280]"
+    },
+    {
+      "check": "desktop: /ask shows its heading",
+      "pass": true,
+      "label": "live",
+      "detail": ""
+    },
+    {
+      "check": "desktop: /ask has no sideways scroll",
+      "pass": true,
+      "label": "live",
+      "detail": "[1280, 1280]"
+    },
+    {
+      "check": "desktop: /study shows its heading",
+      "pass": true,
+      "label": "live",
+      "detail": ""
+    },
+    {
+      "check": "desktop: /study has no sideways scroll",
+      "pass": true,
+      "label": "live",
+      "detail": "[1280, 1280]"
+    },
+    {
+      "check": "desktop: /settings shows its heading",
+      "pass": true,
+      "label": "live",
+      "detail": ""
+    },
+    {
+      "check": "desktop: /settings has no sideways scroll",
+      "pass": true,
+      "label": "live",
+      "detail": "[1280, 1280]"
+    },
+    {
+      "check": "desktop: no console errors across six views",
+      "pass": true,
+      "label": "live",
+      "detail": ""
+    },
+    {
+      "check": "keyboard: reached every import field with Tab",
+      "pass": true,
+      "label": "live",
+      "detail": ""
+    },
+    {
+      "check": "keyboard: previewed and confirmed an import without a mouse",
+      "pass": true,
+      "label": "live",
+      "detail": ""
+    },
+    {
+      "check": "journey: a count opens its postings",
+      "pass": true,
+      "label": "live",
+      "detail": ""
+    },
+    {
+      "check": "journey: skill chip highlights its passage in the archived text",
+      "pass": true,
+      "label": "live",
+      "detail": ""
+    },
+    {
+      "check": "fixture: task saved from a stored answer, quote shown",
+      "pass": true,
+      "label": "fixture",
+      "detail": ""
+    },
+    {
+      "check": "restart: same task, same quote, status kept",
+      "pass": true,
+      "label": "fixture",
+      "detail": ""
+    },
+    {
+      "check": "restart: the task's posting link opens the archived listing",
+      "pass": true,
+      "label": "live",
+      "detail": ""
+    },
+    {
+      "check": "offline: an open page says it cannot reach the service",
+      "pass": true,
+      "label": "live",
+      "detail": "job market analyst\nsetup and sources\nmarket overview\njob explorer\nask the analyst\nstudy list\nsettings\nstudy list\n\ncannot reach the local service."
+    },
+    {
+      "check": "narrow: / shows its heading",
+      "pass": true,
+      "label": "live",
+      "detail": ""
+    },
+    {
+      "check": "narrow: / has no sideways scroll",
+      "pass": true,
+      "label": "live",
+      "detail": "[390, 390]"
+    },
+    {
+      "check": "narrow: /market shows its heading",
+      "pass": true,
+      "label": "live",
+      "detail": ""
+    },
+    {
+      "check": "narrow: /market has no sideways scroll",
+      "pass": true,
+      "label": "live",
+      "detail": "[390, 390]"
+    },
+    {
+      "check": "narrow: /jobs shows its heading",
+      "pass": true,
+      "label": "live",
+      "detail": ""
+    },
+    {
+      "check": "narrow: /jobs has no sideways scroll",
+      "pass": true,
+      "label": "live",
+      "detail": "[390, 390]"
+    },
+    {
+      "check": "narrow: /ask shows its heading",
+      "pass": true,
+      "label": "live",
+      "detail": ""
+    },
+    {
+      "check": "narrow: /ask has no sideways scroll",
+      "pass": true,
+      "label": "live",
+      "detail": "[390, 390]"
+    },
+    {
+      "check": "narrow: /study shows its heading",
+      "pass": true,
+      "label": "live",
+      "detail": ""
+    },
+    {
+      "check": "narrow: /study has no sideways scroll",
+      "pass": true,
+      "label": "live",
+      "detail": "[390, 390]"
+    },
+    {
+      "check": "narrow: /settings shows its heading",
+      "pass": true,
+      "label": "live",
+      "detail": ""
+    },
+    {
+      "check": "narrow: /settings has no sideways scroll",
+      "pass": true,
+      "label": "live",
+      "detail": "[390, 390]"
+    },
+    {
+      "check": "narrow: no console errors across six views",
+      "pass": true,
+      "label": "live",
+      "detail": ""
+    }
+  ]
+}

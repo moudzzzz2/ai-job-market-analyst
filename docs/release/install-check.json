@@ -1,0 +1,36 @@
+{
+  "wheel": "jma-0.1.0-py3-none-any.whl",
+  "sha256": "c6165c847a13c656774428a2a224325750beaecade318aad3462d1288ec29d3d",
+  "inspect": {
+    "files": 49,
+    "missing": [],
+    "secret_hits": [],
+    "forbidden_files": [],
+    "migrations": [
+      "0001_foundation.sql",
+      "0002_collection.sql",
+      "0003_sources_dedup.sql",
+      "0004_extractor_version.sql",
+      "0005_analytics.sql",
+      "0006_derived_by_definitions.sql",
+      "0007_ai_runtime.sql",
+      "0008_study_tasks.sql"
+    ]
+  },
+  "install": "ok",
+  "launch": {
+    "ready": true,
+    "schema": 8,
+    "index_html": true,
+    "diagnostics": true,
+    "key_in_diagnostics": false
+  },
+  "clean_shutdown": true,
+  "ops": {
+    "backup": true,
+    "check": true,
+    "restore_drill": true,
+    "drill_output": "Restore drill passed: schema v8, counts {'jobs': 0, 'posting_versions': 0, 'study_tasks': 0, 'ai_operations': 0, 'snapshots': 0, 'boards': 15}. The active data was not changed.\n"
+  },
+  "pass": true
+}

@@ -526,9 +526,10 @@ def list_jobs(conn: sqlite3.Connection, cursor: int | None, limit: int, q: str |
         where.append("EXISTS(SELECT 1 FROM source_postings sp WHERE sp.job_id=j.id AND sp.board_id=?)")
         args.append(board_id)
     for tok in _fts_tokens(q) if q else []:  # each word may match in any section of the job
-        where.append("""EXISTS(SELECT 1 FROM source_postings sp JOIN posting_versions v
-            ON v.source_posting_id=sp.id AND v.is_current=1 JOIN sections s ON s.version_id=v.id
-            WHERE sp.job_id=j.id AND s.id IN (SELECT rowid FROM sections_fts WHERE sections_fts MATCH ?))""")
+        # uncorrelated: the FTS match runs once, not once per job row (was O(jobs x matches))
+        where.append("""j.id IN (SELECT sp.job_id FROM sections_fts f JOIN sections s ON s.id=f.rowid
+            JOIN posting_versions v ON v.id=s.version_id AND v.is_current=1
+            JOIN source_postings sp ON sp.id=v.source_posting_id WHERE sections_fts MATCH ?)""")
         args.append(f'"{tok}"')
     if skill:
         where.append("""EXISTS(SELECT 1 FROM source_postings sp JOIN posting_versions v

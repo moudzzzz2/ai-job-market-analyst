@@ -1,0 +1,179 @@
+{
+  "jobs_scored": 32,
+  "jobs_unscored": [],
+  "labelled_positive_mentions": 142,
+  "extracted_positive_mentions": 144,
+  "tp": 130,
+  "fp": 14,
+  "fn": 12,
+  "precision": 0.903,
+  "recall": 0.915,
+  "target_precision": 0.9,
+  "precision_pass": true,
+  "level_confusion": {
+    "label=preferred extracted=mentioned": 4,
+    "label=preferred extracted=preferred": 9,
+    "label=preferred extracted=required": 6,
+    "label=required extracted=mentioned": 47,
+    "label=required extracted=preferred": 8,
+    "label=required extracted=required": 56
+  },
+  "errors": [
+    {
+      "job": "#1 Member of Technical Staff (AI Software E",
+      "skill": "Golang",
+      "kind": "missed",
+      "labelled_level": "preferred"
+    },
+    {
+      "job": "#2 Software Engineer, New Grad",
+      "skill": "Golang",
+      "kind": "missed",
+      "labelled_level": "required"
+    },
+    {
+      "job": "#4 Sr. Product Manager, Lakeflow",
+      "skill": "Agents",
+      "kind": "false_positive",
+      "extracted_level": "mentioned"
+    },
+    {
+      "job": "#4 Sr. Product Manager, Lakeflow",
+      "skill": "Machine learning",
+      "kind": "false_positive",
+      "extracted_level": "mentioned"
+    },
+    {
+      "job": "#5 Member of Technical Staff (Software Engi",
+      "skill": "Data pipelines",
+      "kind": "missed",
+      "labelled_level": "required"
+    },
+    {
+      "job": "#7 Cloud Engineering Manager",
+      "skill": "Golang",
+      "kind": "missed",
+      "labelled_level": "required"
+    },
+    {
+      "job": "#8 Senior Staff Software Engineer - IAM",
+      "skill": "Agents",
+      "kind": "false_positive",
+      "extracted_level": "mentioned"
+    },
+    {
+      "job": "#8 Senior Staff Software Engineer - IAM",
+      "skill": "Machine learning",
+      "kind": "false_positive",
+      "extracted_level": "mentioned"
+    },
+    {
+      "job": "#11 Mobile Product Designer",
+      "skill": "Agents",
+      "kind": "false_positive",
+      "extracted_level": "mentioned"
+    },
+    {
+      "job": "#12 Software Engineer, Data Infrastructure",
+      "skill": "Evaluation",
+      "kind": "false_positive",
+      "extracted_level": "mentioned"
+    },
+    {
+      "job": "#12 Software Engineer, Data Infrastructure",
+      "skill": "Golang",
+      "kind": "missed",
+      "labelled_level": "required"
+    },
+    {
+      "job": "#13 Software Engineer - Data Infrastructure ",
+      "skill": "Elasticsearch",
+      "kind": "false_positive",
+      "extracted_level": "required"
+    },
+    {
+      "job": "#13 Software Engineer - Data Infrastructure ",
+      "skill": "SQL",
+      "kind": "false_positive",
+      "extracted_level": "mentioned"
+    },
+    {
+      "job": "#15 Forward Deployed AI Engineer",
+      "skill": "Data pipelines",
+      "kind": "missed",
+      "labelled_level": "required"
+    },
+    {
+      "job": "#20 Security Engineer, Agent Security",
+      "skill": "Machine learning",
+      "kind": "false_positive",
+      "extracted_level": "preferred"
+    },
+    {
+      "job": "#20 Security Engineer, Agent Security",
+      "skill": "Golang",
+      "kind": "missed",
+      "labelled_level": "required"
+    },
+    {
+      "job": "#21 Threat Research Engineer",
+      "skill": "Data pipelines",
+      "kind": "missed",
+      "labelled_level": "preferred"
+    },
+    {
+      "job": "#21 Threat Research Engineer",
+      "skill": "GCP",
+      "kind": "missed",
+      "labelled_level": "preferred"
+    },
+    {
+      "job": "#21 Threat Research Engineer",
+      "skill": "Golang",
+      "kind": "missed",
+      "labelled_level": "required"
+    },
+    {
+      "job": "#21 Threat Research Engineer",
+      "skill": "Terraform",
+      "kind": "missed",
+      "labelled_level": "preferred"
+    },
+    {
+      "job": "#24 AI Engineer",
+      "skill": "Prompt engineering",
+      "kind": "false_positive",
+      "extracted_level": "required"
+    },
+    {
+      "job": "#25 Senior Backend Engineer, Core DevOps",
+      "skill": "Prompt engineering",
+      "kind": "false_positive",
+      "extracted_level": "required"
+    },
+    {
+      "job": "#27 Data Engineer, Product",
+      "skill": "Agents",
+      "kind": "false_positive",
+      "extracted_level": "mentioned"
+    },
+    {
+      "job": "#28 Analytics Engineer, HR Analytics",
+      "skill": "Elasticsearch",
+      "kind": "false_positive",
+      "extracted_level": "mentioned"
+    },
+    {
+      "job": "#30 Internship - Search Backend Infra Engine",
+      "skill": "Docker",
+      "kind": "false_positive",
+      "extracted_level": "mentioned"
+    },
+    {
+      "job": "#30 Internship - Search Backend Infra Engine",
+      "skill": "Golang",
+      "kind": "missed",
+      "labelled_level": "required"
+    }
+  ]
+}

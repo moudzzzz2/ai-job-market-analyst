@@ -1,0 +1,509 @@
+{
+ "about": "Hand labels written by reading each posting, before any extractor output was viewed. Labeller: Claude (same model family that wrote the extractor; NOT an independent human). positive = the posting asks for, prefers, or lists the skill as stack/duty for the candidate. Text is not stored; sha256 pins the stored version text of the local dataset snapshot. Skill vocabulary: src/jma/data/skills.v1.json (49 skills); only those are labelled.",
+ "jobs": [
+  {
+   "n": 1,
+   "job_id": 5285,
+   "version_id": 11011,
+   "employer": "Perplexity",
+   "title": "Member of Technical Staff (AI Software Engineer, Agent Engine)",
+   "family": "ai_ml_engineer",
+   "sha256": "60689bf8626aef828450b5d974c698953ff590bd887a41d043e96108b142bd67",
+   "labels": {
+    "Python": "required",
+    "TypeScript": "preferred",
+    "Golang": "preferred",
+    "Rust": "preferred",
+    "Reinforcement learning": "required",
+    "Agents": "required"
+   }
+  },
+  {
+   "n": 2,
+   "job_id": 1624,
+   "version_id": 7350,
+   "employer": "Stripe",
+   "title": "Software Engineer, New Grad",
+   "family": "software_engineer",
+   "sha256": "6025f64f3281cc50acc2f8283fa95e004361acc65932013973fbefd4e6546df4",
+   "labels": {
+    "Java": "required",
+    "JavaScript": "required",
+    "Golang": "required"
+   }
+  },
+  {
+   "n": 3,
+   "job_id": 1535,
+   "version_id": 7261,
+   "employer": "Stripe",
+   "title": "Recruiting Scheduler",
+   "family": "other",
+   "sha256": "848f2b5f61bd30836952df54c19811c1ebe39a84cc58352b5d0f14dd25942982",
+   "labels": {}
+  },
+  {
+   "n": 4,
+   "job_id": 2342,
+   "version_id": 8068,
+   "employer": "Databricks",
+   "title": "Sr. Product Manager, Lakeflow",
+   "family": "product_manager",
+   "sha256": "5dcfa47267d7d62728fa34d8a10e0f1331fe9afe8a36ffbae52a0aa1f8433009",
+   "labels": {
+    "Airflow": "required",
+    "Spark": "required",
+    "SQL": "required",
+    "Python": "required",
+    "Data pipelines": "required"
+   }
+  },
+  {
+   "n": 5,
+   "job_id": 5277,
+   "version_id": 11003,
+   "employer": "Perplexity",
+   "title": "Member of Technical Staff (Software Engineer, Agent Verticals)",
+   "family": "software_engineer",
+   "sha256": "048c791696ff21c0a0bf26394cdadd26c727fff1e690e63ef4a2a0b4f184b280",
+   "labels": {
+    "TypeScript": "required",
+    "React": "required",
+    "Python": "required",
+    "PostgreSQL": "required",
+    "AWS": "required",
+    "Agents": "required",
+    "Data pipelines": "required"
+   }
+  },
+  {
+   "n": 6,
+   "job_id": 4769,
+   "version_id": 10495,
+   "employer": "OpenAI",
+   "title": "Applied Data Scientist, Personalization & Machine Learning",
+   "family": "data_scientist",
+   "sha256": "50401625150b583b1beda180ec95ab9f370f6fc80d05a36d56544f3bfffb3188",
+   "labels": {
+    "Python": "required",
+    "SQL": "required",
+    "Airflow": "required",
+    "Machine learning": "required",
+    "Evaluation": "required"
+   }
+  },
+  {
+   "n": 7,
+   "job_id": 15,
+   "version_id": 5741,
+   "employer": "Canonical",
+   "title": "Cloud Engineering Manager",
+   "family": "software_engineer",
+   "sha256": "23b71f0bbbf71051b96b61eef7b2f1a69bd22ba5683c781cb6ce6833f8b687a3",
+   "labels": {
+    "Python": "required",
+    "Golang": "required",
+    "C++": "required",
+    "Java": "required",
+    "Linux": "required",
+    "Kubernetes": "required"
+   }
+  },
+  {
+   "n": 8,
+   "job_id": 2129,
+   "version_id": 7855,
+   "employer": "Databricks",
+   "title": "Senior Staff Software Engineer - IAM",
+   "family": "software_engineer",
+   "sha256": "7c59a713748632a11c5af179af1bb12d139ab584229ab1e45bc12b1a019626eb",
+   "labels": {
+    "Kubernetes": "required"
+   }
+  },
+  {
+   "n": 9,
+   "job_id": 3865,
+   "version_id": 9591,
+   "employer": "Palantir",
+   "title": "Administrative Business Partner",
+   "family": "other",
+   "sha256": "2fe5af9f2ab4581763170ba69af4e667dfd8f31753547ef160bd5fc5094fff92",
+   "labels": {}
+  },
+  {
+   "n": 10,
+   "job_id": 4385,
+   "version_id": 10111,
+   "employer": "OpenAI",
+   "title": "Full-Stack Software Engineer, Applied Foundations",
+   "family": "software_engineer",
+   "sha256": "f53fd1ecb361d70ea2cd3476b51209031b3cf8894cfb3deca07ad23fe4d1df5b",
+   "labels": {}
+  },
+  {
+   "n": 11,
+   "job_id": 5093,
+   "version_id": 10819,
+   "employer": "Linear",
+   "title": "Mobile Product Designer",
+   "family": "design",
+   "sha256": "2ded6fcf4720a4d020fcfc120f3b0ee1684d21b9f80c0d2999197fd390d36a19",
+   "labels": {}
+  },
+  {
+   "n": 12,
+   "job_id": 5137,
+   "version_id": 10863,
+   "employer": "Cohere",
+   "title": "Software Engineer, Data Infrastructure",
+   "family": "data_engineer",
+   "sha256": "8bb9333dc8aee88db31ce7d59d295a49017e3f476c0317bd4e32a25be793f556",
+   "labels": {
+    "Kubernetes": "required",
+    "Python": "required",
+    "Golang": "required"
+   }
+  },
+  {
+   "n": 13,
+   "job_id": 250,
+   "version_id": 5976,
+   "employer": "Canonical",
+   "title": "Software Engineer - Data Infrastructure ",
+   "family": "data_engineer",
+   "sha256": "5bd4d78ad710400f9017e7006bb42eeca7429b03e051b809822248921b397e30",
+   "labels": {
+    "Python": "required",
+    "PostgreSQL": "preferred",
+    "MySQL": "preferred",
+    "MongoDB": "preferred",
+    "Redis": "preferred",
+    "Linux": "preferred",
+    "Kubernetes": "preferred"
+   }
+  },
+  {
+   "n": 14,
+   "job_id": 5121,
+   "version_id": 10847,
+   "employer": "Cohere",
+   "title": "Senior Research Scientist, Model Evaluation",
+   "family": "ai_research",
+   "sha256": "f710c8bf9ccb4a80a5905b4bb8e356ae303568283feb0b3cd2571be8e8849f43",
+   "labels": {
+    "LLMs": "required",
+    "Evaluation": "required"
+   }
+  },
+  {
+   "n": 15,
+   "job_id": 3924,
+   "version_id": 9650,
+   "employer": "Palantir",
+   "title": "Forward Deployed AI Engineer",
+   "family": "ai_ml_engineer",
+   "sha256": "480dd304c49904ce7d574b468f02db8fc395c747cd91cde37d76a9f966a37d0c",
+   "labels": {
+    "LLMs": "required",
+    "Machine learning": "required",
+    "Evaluation": "required",
+    "Python": "required",
+    "Java": "required",
+    "C++": "required",
+    "TypeScript": "required",
+    "JavaScript": "required",
+    "Data pipelines": "required"
+   }
+  },
+  {
+   "n": 16,
+   "job_id": 5437,
+   "version_id": 11163,
+   "employer": "Ramp",
+   "title": "Applied AI Engineer, Fullstack",
+   "family": "ai_ml_engineer",
+   "sha256": "ba772d1c0e39b495e51ba8aa5a72652409a2d4d48490910c73349f0945bccde5",
+   "labels": {
+    "TypeScript": "required",
+    "React": "required",
+    "Agents": "required",
+    "LLMs": "required"
+   }
+  },
+  {
+   "n": 17,
+   "job_id": 3214,
+   "version_id": 8940,
+   "employer": "Scale AI",
+   "title": "Senior Applied AI Engineer",
+   "family": "ai_ml_engineer",
+   "sha256": "555978197b2856988b63fd4474a1efbd1844387bd01ece6ab7b291c617e61cba",
+   "labels": {
+    "Agents": "required",
+    "Evaluation": "required",
+    "RAG": "required",
+    "Machine learning": "required"
+   }
+  },
+  {
+   "n": 18,
+   "job_id": 5403,
+   "version_id": 11129,
+   "employer": "Ramp",
+   "title": "Applied AI Engineer",
+   "family": "ai_ml_engineer",
+   "sha256": "16ca183b6c65c28b4066bd05f096d07d7965cd53964ee44315b6f7363970fd19",
+   "labels": {
+    "Agents": "required",
+    "RAG": "required",
+    "Fine-tuning": "required",
+    "LLMs": "required"
+   }
+  },
+  {
+   "n": 19,
+   "job_id": 3213,
+   "version_id": 8939,
+   "employer": "Scale AI",
+   "title": "Senior Applied AI Engineer",
+   "family": "ai_ml_engineer",
+   "sha256": "c870c6788940dcdbf3faf68c2339846a3f0a00608c210007f7e86653b3180b24",
+   "labels": {
+    "Agents": "required",
+    "Evaluation": "required",
+    "RAG": "required",
+    "Machine learning": "required"
+   }
+  },
+  {
+   "n": 20,
+   "job_id": 4241,
+   "version_id": 9967,
+   "employer": "OpenAI",
+   "title": "Security Engineer, Agent Security",
+   "family": "security_engineer",
+   "sha256": "ce2e0bc4a90d821f79a1d641fcb7e26a427edf481a242c90ea6d9ee5574e6890",
+   "labels": {
+    "Python": "required",
+    "Golang": "required",
+    "Rust": "required",
+    "C++": "required",
+    "Azure": "required",
+    "AWS": "required",
+    "GCP": "required",
+    "Agents": "required"
+   }
+  },
+  {
+   "n": 21,
+   "job_id": 3862,
+   "version_id": 9588,
+   "employer": "GitLab",
+   "title": "Threat Research Engineer",
+   "family": "ai_research",
+   "sha256": "b98222ccac984cd419bcf381deffaed88e1fc89b8b82feb06954bc5a1315d69e",
+   "labels": {
+    "LangChain": "required",
+    "LangGraph": "required",
+    "LLMs": "required",
+    "Agents": "required",
+    "Golang": "required",
+    "Python": "required",
+    "CI/CD": "required",
+    "GCP": "preferred",
+    "Terraform": "preferred",
+    "Data pipelines": "preferred"
+   }
+  },
+  {
+   "n": 22,
+   "job_id": 1783,
+   "version_id": 7509,
+   "employer": "Databricks",
+   "title": "AI Engineer \u2013 Forward Deployed Engineering (AI FDE), U.S. Public Sector (Federal Focus)",
+   "family": "ai_ml_engineer",
+   "sha256": "0cbd0ab4fb26dedbfbac71a84345ba8890a0fcd88e11effd99bfa6d404a7f2b1",
+   "labels": {
+    "RAG": "required",
+    "Agents": "required",
+    "Fine-tuning": "required",
+    "Hugging Face": "required",
+    "LangChain": "required",
+    "Machine learning": "required",
+    "scikit-learn": "required",
+    "PyTorch": "required",
+    "AWS": "required",
+    "Azure": "required",
+    "GCP": "required",
+    "Spark": "preferred",
+    "Evaluation": "required"
+   }
+  },
+  {
+   "n": 23,
+   "job_id": 378,
+   "version_id": 6104,
+   "employer": "Anthropic",
+   "title": "Applied AI Architect, Public Sector ",
+   "family": "ai_ml_engineer",
+   "sha256": "1e797180d2717c4a36f0bb1056ff66e201146bb3e44a8dc1ad51a8590635d1a2",
+   "labels": {
+    "LLMs": "required",
+    "Machine learning": "preferred",
+    "Evaluation": "required"
+   }
+  },
+  {
+   "n": 24,
+   "job_id": 1163,
+   "version_id": 6889,
+   "employer": "Stripe",
+   "title": "AI Engineer",
+   "family": "ai_ml_engineer",
+   "sha256": "9ce1a24412d13d977657e8a8adb9ac6fcbad38cf9f547d7d678d0286cfa29eee",
+   "labels": {
+    "LLMs": "required",
+    "Agents": "required",
+    "Python": "required",
+    "Node.js": "required",
+    "AWS": "required",
+    "GCP": "required"
+   }
+  },
+  {
+   "n": 25,
+   "job_id": 3763,
+   "version_id": 9489,
+   "employer": "GitLab",
+   "title": "Senior Backend Engineer, Core DevOps",
+   "family": "devops_sre",
+   "sha256": "278e55a98bc13b2cb1b87d0dd0229db5477b10b05ebd9721381004958113e19a",
+   "labels": {
+    "Agents": "required"
+   }
+  },
+  {
+   "n": 26,
+   "job_id": 5461,
+   "version_id": 11187,
+   "employer": "Ramp",
+   "title": "Senior Business Systems Engineer, Quote-to-Cash",
+   "family": "devops_sre",
+   "sha256": "51cdc9bab713774c6439d728107028ed28ef1344df1bf0163bf7a541da475141",
+   "labels": {
+    "Python": "required",
+    "Data pipelines": "required",
+    "CI/CD": "required"
+   }
+  },
+  {
+   "n": 27,
+   "job_id": 5671,
+   "version_id": 11397,
+   "employer": "Notion",
+   "title": "Data Engineer, Product",
+   "family": "data_engineer",
+   "sha256": "ef62d1ee4215a3afafbcf29a07b1a41484623db6a2be49215a9efa95c33ab2d9",
+   "labels": {
+    "Data pipelines": "required",
+    "AWS": "required",
+    "GCP": "required",
+    "Azure": "required",
+    "SQL": "required",
+    "Python": "required",
+    "Java": "required",
+    "Airflow": "preferred",
+    "Spark": "preferred"
+   }
+  },
+  {
+   "n": 28,
+   "job_id": 3289,
+   "version_id": 9015,
+   "employer": "Elastic",
+   "title": "Analytics Engineer, HR Analytics",
+   "family": "data_analyst",
+   "sha256": "12012938bf4e4d29fda54d217b9972a659ffef7796a9e370afece8bf0b186119",
+   "labels": {
+    "GCP": "required",
+    "SQL": "required",
+    "Python": "required",
+    "Data pipelines": "required",
+    "LLMs": "preferred"
+   }
+  },
+  {
+   "n": 29,
+   "job_id": 1251,
+   "version_id": 6977,
+   "employer": "Stripe",
+   "title": "Engineering Manager - Internal Systems Automations Platform",
+   "family": "software_engineer",
+   "sha256": "7f7cac67d7f58c1a63ae2a669a25501a886c9cb22df5634bc916e6e8b87ffd29",
+   "labels": {
+    "Agents": "required",
+    "Data pipelines": "required",
+    "LLMs": "preferred",
+    "Machine learning": "preferred"
+   }
+  },
+  {
+   "n": 30,
+   "job_id": 5242,
+   "version_id": 10968,
+   "employer": "Perplexity",
+   "title": "Internship - Search Backend Infra Engineer",
+   "family": "software_engineer",
+   "sha256": "d19d09844fcbe2a94b341f158d9d4f5a8316d32243ed6350e2c413d4bac071f0",
+   "labels": {
+    "Rust": "required",
+    "Golang": "required",
+    "C++": "required",
+    "AWS": "preferred",
+    "CI/CD": "required",
+    "Linux": "preferred"
+   }
+  },
+  {
+   "n": 31,
+   "job_id": 1359,
+   "version_id": 7085,
+   "employer": "Stripe",
+   "title": "Integration Engineer",
+   "family": "software_engineer",
+   "sha256": "a058a007131ec647be8e8c097fbbf75f2a74c59385effc69b7b7448243034916",
+   "labels": {}
+  },
+  {
+   "n": 32,
+   "job_id": 264,
+   "version_id": 5990,
+   "employer": "Canonical",
+   "title": "Software Engineer - Python/Golang - Kubernetes",
+   "family": "software_engineer",
+   "sha256": "41a3eaa65e0360c7e2fb5eb641e8359ec5dfc4bf2280e857c816a38979a5d88f",
+   "labels": {
+    "Golang": "required",
+    "Python": "required",
+    "Kubernetes": "preferred",
+    "Linux": "preferred"
+   }
+  }
+ ],
+ "amendments": [
+  {
+   "job": 26,
+   "added": [
+    "Data pipelines",
+    "CI/CD"
+   ],
+   "why": "Labeller's boilerplate filter hid the line 'Working knowledge of data pipelines, CI/CD, ...' (contained the word 'coverage'). Found after the first scoring run; the extractor was right.",
+   "checked": "All other filtered-out lines in jobs 15-28 were re-read; no other skill lines were hidden."
+  },
+  {
+   "job": "29-32",
+   "note": "Jobs 29-32 were added after the first scoring run to reach the 30-job minimum and to include negation-style phrasing; labelled from text before they were scored. 30 and 32 were found by looking for stored negated evidence (candidate selection only)."
+  }
+ ]
+}

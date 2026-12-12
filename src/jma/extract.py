@@ -14,7 +14,7 @@ from importlib import resources
 
 from .textproc import Section
 
-EXTRACTOR_VERSION = "alias-v2"  # v2: "require" headings; bump on any rule/dictionary change
+EXTRACTOR_VERSION = "alias-v3"  # v3: soft negation, "beyond X", company sections; bump on any rule change
 NEEDS_CAPITAL = {"React", "Spark", "Rust", "Git"}
 LEVEL_RANK = {"required": 3, "preferred": 2, "mentioned": 1}
 
@@ -29,6 +29,14 @@ _PREFERRED = re.compile(
 _REQUIRED = re.compile(
     r"\b(?:required|requires?|must|essential|mandatory|minimum|need(?:ed)? to|"
     r"you (?:have|will have|bring)|proficien\w+|expertise)\b", re.IGNORECASE)
+# "Helpful, but not required" / "a plus, not a requirement" soften a skill; they do not exclude it.
+_SOFT = re.compile(r"\b(?:helpful|preferred|plus|bonus|nice[- ]to[- ]have|desirable|beneficial|welcome"
+                   r"|advantage)\b", re.IGNORECASE)
+# "beyond basic prompt engineering" names the skill only to say the role needs more than it.
+_BEYOND = re.compile(r"\bbeyond\s+(?:(?:just|basic|simple|mere|the)\s+)*$", re.IGNORECASE)
+# Company boilerplate ("About Databricks", "About Us", "Who we are") describes the employer, not the role.
+_COMPANY_HEAD = re.compile(r"^(?:about\s+(?!the\b|this\b|you\b|your\b|role\b|team\b|job\b)|who we are)",
+                           re.IGNORECASE)
 _SENT_SPLIT = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"“(])")
 
 
@@ -61,8 +69,9 @@ def _regex() -> tuple[re.Pattern[str], dict[str, str]]:
 
 
 def classify_level(sentence: str, section_kind: str) -> str:
-    if _NEGATED.search(sentence):
-        return "negated"
+    neg = _NEGATED.search(sentence)
+    if neg:
+        return "preferred" if _SOFT.search(sentence[:neg.start()]) else "negated"
     if _PREFERRED.search(sentence) or section_kind == "preferred":
         return "preferred"
     if _REQUIRED.search(sentence) or section_kind == "requirements":
@@ -83,6 +92,8 @@ def extract(full_text: str, sections: list[Section]) -> list[Evidence]:
     pat, alias_to_skill = _regex()
     out: list[Evidence] = []
     for sec in sections:
+        if _COMPANY_HEAD.match(sec.heading.strip()):
+            continue
         # Split per line so sentences never span bullets/blocks.
         pos = sec.start
         for line in sec.text.split("\n"):
@@ -93,7 +104,7 @@ def extract(full_text: str, sections: list[Section]) -> list[Evidence]:
                     skill = alias_to_skill[m.group(0).lower()]
                     if skill in NEEDS_CAPITAL and not m.group(0)[0].isupper():
                         continue
-                    if skill in seen:
+                    if skill in seen or _BEYOND.search(sentence[:m.start()]):
                         continue
                     seen.add(skill)
                     out.append(Evidence(skill, classify_level(sentence, sec.kind), sec.ordinal,
