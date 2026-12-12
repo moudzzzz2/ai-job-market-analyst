@@ -344,13 +344,16 @@ def _skill_table(conn: sqlite3.Connection, t: str) -> dict[str, dict[str, Any]]:
     tbl: dict[str, dict[str, Any]] = {}
     for r in rows:
         s = tbl.setdefault(r["skill"], {"required": 0, "preferred": 0, "mentioned": 0,
-                                        "negated_only": 0, "_emp_any": {}, "_emp_req": set()})
+                                        "negated_only": 0, "_emp_any": {}, "_emp_req": set(),
+                                        "_emp_pref": set()})
         lvl = _LVL[r["lvl"]]
         s["negated_only" if lvl == "negated" else lvl] += r["n"]
         if lvl != "negated":
             s["_emp_any"][r["employer"]] = s["_emp_any"].get(r["employer"], 0) + r["n"]
         if lvl == "required":
             s["_emp_req"].add(r["employer"])
+        if lvl == "preferred":
+            s["_emp_pref"].add(r["employer"])
     for s in tbl.values():
         s["any"] = s["required"] + s["preferred"] + s["mentioned"]
     return tbl
@@ -364,6 +367,7 @@ def _skill_row(name: str, s: dict[str, Any], denom: int) -> dict[str, Any]:
             "share_required": round(s["required"] / denom, 4) if denom else None,
             "share_any": round(s["any"] / denom, 4) if denom else None,
             "employers_any": len(emp), "employers_required": len(s["_emp_req"]),
+            "employers_preferred": len(s["_emp_pref"]),
             "top_employer": top[0], "top_employer_jobs": top[1]}
 
 
@@ -424,7 +428,7 @@ def compare_markets(conn: sqlite3.Connection, a: Filters, b: Filters, now: str,
         ((n, ta.get(n, {"any": 0})["any"] + tb.get(n, {"any": 0})["any"]) for n in {*ta, *tb}),
         key=lambda kv: (-kv[1], kv[0]))[:top]]
     empty = {"required": 0, "preferred": 0, "mentioned": 0, "negated_only": 0, "any": 0,
-             "_emp_any": {}, "_emp_req": set()}
+             "_emp_any": {}, "_emp_req": set(), "_emp_pref": set()}
     rows = []
     for n in names:
         ra = _skill_row(n, ta.get(n, empty), ca["analyzable_jobs"])

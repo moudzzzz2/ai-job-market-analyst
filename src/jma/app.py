@@ -19,7 +19,9 @@ from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from . import __version__, analytics, db, labels, services
+from . import __version__, ai_ledger, ai_service, analytics, db, labels, services
+from .ai_gateway import Gateway, GatewayError, OpenRouterProvider
+from .ai_routes import make_ai_router
 from .config import Settings
 from .routes import make_router
 from .worker import Worker
@@ -78,14 +80,19 @@ def create_app(settings: Settings | None = None, deps: services.Deps | None = No
     services.reextract_stale(conn)  # no-op unless the extractor version changed
     conn.close()  # request handlers and the worker open their own connections
     worker = Worker(settings.db_path, settings.worker_poll_seconds, deps)
+    provider = deps.extra.get("ai_provider") or OpenRouterProvider()  # own 90 s chat timeout
+    executor = ai_service.Executor(settings.db_path, lambda: Gateway(lambda: db.connect(settings.db_path), provider,
+                                                                      deps.now), deps.now)
 
     @asynccontextmanager
     async def lifespan(_: FastAPI):  # type: ignore[no-untyped-def]
         if settings.worker_enabled:
             worker.start()
+        executor.recover()  # reconcile in-flight charges, resume queued questions from checkpoints
         try:
             yield
         finally:
+            executor.shutdown()
             worker.stop()
             _release_lock(settings.lock_path)
 
@@ -136,6 +143,18 @@ def create_app(settings: Settings | None = None, deps: services.Deps | None = No
     async def ana_err(request: Request, exc: analytics.AnalyticsError):  # type: ignore[no-untyped-def]
         return JSONResponse(error_body(request, exc.code, exc.message), status_code=exc.status)
 
+    @app.exception_handler(ai_service.AiError)
+    async def ai_err(request: Request, exc: ai_service.AiError):  # type: ignore[no-untyped-def]
+        return JSONResponse(error_body(request, exc.code, exc.message), status_code=exc.status)
+
+    @app.exception_handler(ai_ledger.LedgerError)
+    async def led_err(request: Request, exc: ai_ledger.LedgerError):  # type: ignore[no-untyped-def]
+        return JSONResponse(error_body(request, exc.code, exc.message), status_code=exc.status)
+
+    @app.exception_handler(GatewayError)
+    async def gw_err(request: Request, exc: GatewayError):  # type: ignore[no-untyped-def]
+        return JSONResponse(error_body(request, exc.kind, exc.message), status_code=exc.status)
+
     @app.exception_handler(RequestValidationError)
     async def val_err(request: Request, exc: RequestValidationError):  # type: ignore[no-untyped-def]
         fields = ", ".join(".".join(str(p) for p in e["loc"]) for e in exc.errors())
@@ -162,6 +181,7 @@ def create_app(settings: Settings | None = None, deps: services.Deps | None = No
         return {"token": settings.launch_token}
 
     app.include_router(make_router(settings, deps), prefix=API)
+    app.include_router(make_ai_router(settings, deps, executor, provider), prefix=API)
     _mount_frontend(app, settings.frontend_dir)
     return app
 

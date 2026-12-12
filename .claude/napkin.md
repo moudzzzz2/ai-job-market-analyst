@@ -16,3 +16,8 @@
 - A country filter mixes on-site and remote-eligible jobs: live UAE was 34 on-site vs 183 worldwide-remote. Always surface the split (coverage.remote_eligible_only_jobs).
 - Run a cohort once into a TEMP table; re-running the cohort SQL per tool call made ranking 30x slower.
 - Bump geo/roles data version on any dictionary change; startup re-derives stale versions.
+
+- LangGraph passes `config` to a node only when the parameter is annotated `RunnableConfig`; `config: Any` raises a missing-argument error.
+- A sqlite3 connection from a pytest fixture must not be used from worker threads: build the thing that needs it once before spawning threads.
+- Write the paid-call hold to the ledger (committed) before sending; an unexpected exception after dispatch is an uncertain charge, not a lost one.
+- Real-data runs found a fallback quote that spanned a line break: bound quotes to one line and sentence.

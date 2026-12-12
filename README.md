@@ -43,3 +43,12 @@ Greenhouse, Lever (global and EU hosts) and Ashby boards, plus manual import. Pa
 
 ## Analytics (slice 3)
 Filters (role family, seniority, work arrangement, country or preset, remote handling, snapshot) drive one cohort used by every count and list. Counts use distinct active jobs with a description; each job counts once per skill. `GET /api/v1/coverage` shows the denominator, excluded jobs, employers, dates, stale boards and how many jobs match a country only through remote eligibility. Snapshots (one per refresh) let a saved answer be reproduced after the data moves on. Under 10 analyzable jobs or 3 employers a sample is labelled small and no ranked recommendation is made.
+
+## AI runtime (slice 4)
+Off by default. Collecting, searching and counting never call a model. To enable questions that need one:
+
+1. `export OPENROUTER_API_KEY=...` before starting the app (it is read from the environment only).
+2. `POST /api/v1/ai/models/refresh`, choose a model from `GET /api/v1/ai/models` (structured output and a known price are required), then `PUT /api/v1/ai/settings` with a daily limit in micro-USD (1,000,000 = $1), your timezone and `enabled: true`.
+3. `POST /api/v1/questions` with `question`, `filters`, an `idempotency_key`; poll the returned `status_url`.
+
+Each question is capped at eight model calls and the day's allowance. If a connection drops after a request was sent, its estimate stays reserved and the question waits in `needs_decision` until you mark the charge (`POST /api/v1/ai/charges/{id}/resolve`). Enrichment (`POST /api/v1/enrichment`) is a separate, user-started batch with a review queue. See `docs/evidence/slice4.md`.
